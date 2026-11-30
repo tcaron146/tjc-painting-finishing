@@ -7,9 +7,9 @@ import { buildMetadata } from "@/lib/metadata";
 import { LOCATIONS, SERVICES } from "@/lib/constants";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Service Areas | TJC Painting & Finishing | North Shore & Merrimack Valley MA",
+  title: "Service Areas | TJC Painting & Finishing | Massachusetts & Southern NH",
   description:
-    "TJC Painting & Finishing provides residential painting and finish work throughout the North Shore and Merrimack Valley, Massachusetts. See all towns and communities we serve.",
+    "TJC Painting & Finishing provides residential painting and finish work throughout Massachusetts and southern New Hampshire, with a focus on the North Shore and Merrimack Valley.",
   path: "/service-areas",
 });
 
@@ -23,9 +23,9 @@ export default function ServiceAreasPage() {
       <section className="bg-navy py-20 sm:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
-            eyebrow="Where We Work"
-            heading="Serving the North Shore & Merrimack Valley"
-            subheading="TJC Painting & Finishing provides residential painting and finish work to homeowners throughout northeastern Massachusetts. Select your town below to learn more."
+            eyebrow="Service Area"
+            heading="Serving Massachusetts & Southern New Hampshire"
+            subheading="Based on the North Shore with a focus on the North Shore and Merrimack Valley — but available throughout greater Massachusetts and into southern New Hampshire. Don't see your town? Get in touch anyway."
             align="center"
             light
             headingAs="h1"
@@ -88,9 +88,9 @@ export default function ServiceAreasPage() {
 
           {/* Not on the list */}
           <div className="mt-14 bg-cream-dark rounded-sm p-8 max-w-2xl mx-auto text-center">
-            <p className="font-sans font-semibold text-navy mb-2">Don't see your town?</p>
+            <p className="font-sans font-semibold text-navy mb-2">Not seeing your town?</p>
             <p className="text-slate-600 text-sm mb-5 leading-relaxed">
-              We may serve communities not listed here. Contact us to discuss your project — if it's within a reasonable distance, we're happy to take a look.
+              The list above covers the most common areas, but the service territory extends throughout greater Massachusetts and into southern New Hampshire. Reach out — there's a good chance your project is within range.
             </p>
             <Link
               href="/contact"
@@ -106,7 +106,7 @@ export default function ServiceAreasPage() {
       <section className="bg-cream py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="font-sans text-xs font-semibold uppercase tracking-widest text-slate-500 mb-7">
-            Services Available Throughout Our Service Territory
+            Available Services
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             {SERVICES.map((s) => (

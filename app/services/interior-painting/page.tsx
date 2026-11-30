@@ -26,19 +26,19 @@ const included = [
 const benefits = [
   {
     title: "Proper Prep Work",
-    body: "The difference between a paint job that lasts five years and one that lasts fifteen is preparation. We fill nail holes, sand glossy surfaces, and prime bare spots before color goes on.",
+    body: "The difference between a paint job that lasts five years and one that lasts fifteen is preparation. Nail holes are filled, glossy surfaces sanded, and bare spots primed before any color goes on.",
   },
   {
     title: "Premium Paint Selection",
-    body: "We work with high-quality interior paints that go on smoothly, hold their color, and stand up to cleaning. We're happy to provide color consultation if you're still choosing.",
+    body: "High-quality interior paints that go on smoothly, hold their color, and stand up to cleaning. Color consultation is available if you're still deciding.",
   },
   {
     title: "Protection Throughout",
-    body: "Your floors, furniture, and trim are carefully covered before we start. We take the time to mask edges and work precisely — so cleanup is straightforward and nothing gets damaged.",
+    body: "Floors, furniture, and trim are carefully covered before work begins. Edges are masked and surfaces worked precisely — so cleanup is straightforward and nothing gets damaged.",
   },
   {
     title: "Consistent Results",
-    body: "Whether it's a single room or a whole-house refresh, we maintain the same standard of care throughout. Every room gets the same attention to detail.",
+    body: "Whether it's a single room or a whole-house refresh, the same standard of care applies throughout. Every room gets the same attention to detail.",
   },
 ];
 
@@ -46,27 +46,27 @@ const faqs = [
   {
     question: "How long does interior painting typically take?",
     answer:
-      "Most single rooms can be painted in one to two days once preparation is complete. A full interior — multiple rooms, ceilings, and trim — typically takes three to five days depending on the size of your home and scope of work. We'll give you a specific timeline with your estimate.",
+      "Most single rooms can be painted in one to two days once preparation is complete. A full interior — multiple rooms, ceilings, and trim — typically takes three to five days depending on the size of the home and scope of work. A specific timeline is included with every estimate.",
   },
   {
     question: "Do you move furniture?",
     answer:
-      "We move smaller furniture pieces and cover everything with drop cloths. For large items like pianos or built-ins, we ask that those be moved in advance if possible. We'll discuss the specifics of your space during the estimate.",
+      "Smaller furniture pieces are moved and covered with drop cloths. For large items like pianos or built-ins, please move those in advance if possible. Specifics of the space are discussed during the estimate.",
   },
   {
     question: "What paint brands do you use?",
     answer:
-      "We work with premium paint lines that provide good coverage, durability, and color accuracy. We can discuss options with you at the estimate stage and are happy to work with paint you've already purchased.",
+      "Premium paint lines that provide good coverage, durability, and color accuracy. Options can be discussed at the estimate stage — working with paint you've already purchased is fine too.",
   },
   {
     question: "Should I be home during the painting?",
     answer:
-      "You're welcome to be home, but it's not required once we've walked through the scope together. Many homeowners leave us access and we keep them updated throughout the day.",
+      "You're welcome to be home, but it's not required once the scope has been walked through. Many homeowners leave access and get updates throughout the day.",
   },
   {
     question: "How soon can I use the room after painting?",
     answer:
-      "Most interior paints are dry to the touch within two hours and ready for light use in four to six hours. We recommend waiting 24 hours before moving furniture back and 30 days before washing painted surfaces with anything beyond a damp cloth.",
+      "Most interior paints are dry to the touch within two hours and ready for light use in four to six hours. Plan on 24 hours before moving furniture back and 30 days before washing painted surfaces with anything beyond a damp cloth.",
   },
 ];
 
@@ -162,8 +162,8 @@ export default function InteriorPaintingPage() {
                 <p>
                   Whether you're refreshing a single room before listing a home,
                   repainting after a renovation, or finally tackling that project
-                  you've been putting off, we'll work with you to understand what
-                  you want and deliver results that feel right for your home.
+                  you've been putting off, the goal is to understand what you
+                  want and deliver results that feel right for your home.
                 </p>
               </div>
             </div>
@@ -276,7 +276,7 @@ export default function InteriorPaintingPage() {
 
       <CTABanner
         heading="Ready to Refresh Your Interior?"
-        subheading="Request a free estimate and we'll walk through the project with you — no pressure, no obligation."
+        subheading="Request a free estimate — every estimate includes an on-site walk-through. No pressure, no obligation."
       />
     </>
   );

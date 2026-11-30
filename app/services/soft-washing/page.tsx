@@ -41,12 +41,12 @@ const faqs = [
   {
     question: "How long do soft washing results last?",
     answer:
-      "Results typically last one to three years depending on your property's conditions — surrounding trees, shade, and humidity all affect how quickly organic growth returns. We can discuss a maintenance schedule if you'd like to stay ahead of buildup.",
+      "Results typically last one to three years depending on your property's conditions — surrounding trees, shade, and humidity all affect how quickly organic growth returns. A maintenance schedule can be discussed if you'd like to stay ahead of buildup.",
   },
   {
     question: "Is the cleaning solution safe for my plants and landscaping?",
     answer:
-      "We take precautions to protect surrounding vegetation before we start. We pre-wet plantings, use appropriate concentrations, and rinse thoroughly after treatment. Properly applied, the solutions we use should not harm established landscaping.",
+      "Precautions are taken to protect surrounding vegetation before work begins. Plantings are pre-wetted, appropriate concentrations are used, and surfaces are rinsed thoroughly after treatment. Properly applied, the solutions used should not harm established landscaping.",
   },
 ];
 
@@ -96,7 +96,7 @@ export default function SoftWashingPage() {
             </div>
             <div className="mt-10 lg:mt-0">
               <div className="bg-cream rounded-sm p-8">
-                <h3 className="font-sans text-sm font-semibold uppercase tracking-widest text-navy mb-6">Surfaces We Soft Wash</h3>
+                <h3 className="font-sans text-sm font-semibold uppercase tracking-widest text-navy mb-6">Surfaces Soft Washed</h3>
                 <ul className="space-y-3">
                   {surfaces.map((item) => (
                     <li key={item} className="flex items-start gap-3">
@@ -146,7 +146,7 @@ export default function SoftWashingPage() {
         </div>
       </section>
 
-      <CTABanner heading="Safe Cleaning for Your Home's Exterior" subheading="Contact us for a free estimate. We'll assess your surfaces and recommend the right approach for your home." />
+      <CTABanner heading="Safe Cleaning for Your Home's Exterior" subheading="Get in touch for a free estimate — surfaces are assessed and the right approach recommended for your home." />
     </>
   );
 }

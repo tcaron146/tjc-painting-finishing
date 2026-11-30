@@ -18,17 +18,17 @@ const values = [
   {
     icon: Shield,
     title: "Licensed & Insured",
-    body: "We carry the appropriate licensing and insurance for residential painting and home services work in Massachusetts, so you're protected throughout every project.",
+    body: "Fully licensed and insured for residential painting and home services work in Massachusetts, so you're protected throughout every project.",
   },
   {
     icon: Users,
     title: "Locally Owned & Operated",
-    body: "TJC Painting & Finishing is a locally owned company. That means direct accountability and a genuine stake in the quality of every project we complete.",
+    body: "TJC Painting & Finishing is a locally owned, owner-operated business. That means direct accountability and a genuine stake in the quality of every project.",
   },
   {
     icon: MapPin,
     title: "Deep Roots in the Region",
-    body: "We work exclusively on the North Shore and Merrimack Valley, so we know the homes, the building styles, and the climate demands of this specific part of Massachusetts.",
+    body: "Work is focused exclusively on the North Shore and Merrimack Valley — the homes, building styles, and climate demands of this region are well known.",
   },
 ];
 
@@ -45,7 +45,7 @@ export default function AboutPage() {
         <div className="absolute inset-0 bg-gradient-to-t from-navy/90 to-navy/30" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 w-full">
           <p className="font-sans text-xs font-semibold uppercase tracking-widest text-powder mb-3">
-            Our Company
+            Owner-Operated Since Day One
           </p>
           <h1 className="font-serif text-4xl sm:text-5xl text-white leading-tight">
             About TJC Painting &amp; Finishing
@@ -59,7 +59,7 @@ export default function AboutPage() {
           <div className="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
             <div>
               <SectionHeader
-                eyebrow="Who We Are"
+                eyebrow="Background"
                 heading="A North Shore Painting Company Built on Careful Work"
                 align="left"
                 headingAs="h2"
@@ -68,23 +68,22 @@ export default function AboutPage() {
                 <p>
                   TJC Painting &amp; Finishing provides professional residential
                   painting and finish work to homeowners across the North Shore
-                  and Merrimack Valley of Massachusetts. We work on the full
-                  range of residential projects — interior painting, exterior
+                  and Merrimack Valley of Massachusetts. The full range of
+                  residential projects is covered — interior painting, exterior
                   painting, trim and finish work, deck staining, soft washing,
                   pressure washing, and gutter cleaning.
                 </p>
                 <p>
-                  Our approach is straightforward: do the work right, communicate
-                  clearly, and leave every job site better than we found it.
-                  Preparation isn't something we rush through, because we know
-                  the visible results only look as good as the work that happened
-                  before they did.
+                  The approach is straightforward: do the work right, communicate
+                  clearly, and leave every job site better than it was found.
+                  Preparation doesn't get rushed, because the visible results
+                  only look as good as the work that happened before they did.
                 </p>
                 <p>
-                  We serve homeowners throughout the region — from Newburyport
+                  Serving homeowners throughout the region — from Newburyport
                   and Ipswich on the coast to Andover and Haverhill in the
                   Merrimack Valley. If you're in between, there's a good chance
-                  we serve your town. Feel free to get in touch.
+                  your town is covered. Feel free to get in touch.
                 </p>
               </div>
               <div className="mt-8">
@@ -114,7 +113,7 @@ export default function AboutPage() {
       <section className="bg-cream py-16 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
-            eyebrow="Our Commitment"
+            eyebrow="The Commitment"
             heading="What You Can Count On"
             align="center"
             headingAs="h2"
@@ -140,8 +139,8 @@ export default function AboutPage() {
       <section className="bg-white py-16 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
-            eyebrow="What We Do"
-            heading="Our Services"
+            eyebrow="The Work"
+            heading="Services"
             subheading="From single-room interior refreshes to full exterior repaints and seasonal maintenance."
             align="center"
             headingAs="h2"
@@ -164,7 +163,7 @@ export default function AboutPage() {
 
       <CTABanner
         heading="Have a Project in Mind?"
-        subheading="Request a free estimate and we'll walk through it with you. No pressure, no obligation — just a straight conversation about your project."
+        subheading="Request a free estimate — every estimate includes an on-site visit. No pressure, no obligation, just a straight conversation about the project."
       />
     </>
   );

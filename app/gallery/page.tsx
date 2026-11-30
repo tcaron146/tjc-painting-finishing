@@ -100,16 +100,16 @@ const items: GalleryItem[] = [
     type: "video",
     id: 7,
     title: "Project Walkthrough",
-    service: "Exterior Painting",
-    description: "Video walkthrough of a completed exterior painting project.",
+    service: "Interior Painting",
+    description: "Video walkthrough of a completed interior painting project.",
     src: "/IMG_2903.MOV",
   },
   {
     type: "video",
     id: 8,
     title: "Project Walkthrough",
-    service: "Exterior Painting",
-    description: "Video walkthrough of a completed exterior project.",
+    service: "Interior Painting",
+    description: "Video walkthrough of a completed interior project.",
     src: "/IMG_2906.MOV",
   },
 ];
@@ -122,7 +122,7 @@ export default function GalleryPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Project Gallery"
-            heading="Work We're Proud Of"
+            heading="Recent Work"
             subheading="A sample of residential painting and finish work projects."
             align="center"
             light
@@ -184,7 +184,7 @@ export default function GalleryPage() {
 
       <CTABanner
         heading="Like What You See?"
-        subheading="Get in touch for a free estimate and we'll come take a look at your project."
+        subheading="Get in touch for a free estimate. Every estimate starts with an on-site visit."
       />
     </>
   );

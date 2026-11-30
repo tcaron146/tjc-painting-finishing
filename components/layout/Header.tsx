@@ -4,13 +4,19 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, Phone, ChevronDown } from "lucide-react";
-import { BUSINESS, SECONDARY_SERVICES, NAV_LINKS } from "@/lib/constants";
+import { BUSINESS, SECONDARY_SERVICES } from "@/lib/constants";
+
+const PRIMARY_LINKS = [
+  { name: "Interior Painting", href: "/services/interior-painting" },
+  { name: "Exterior Painting", href: "/services/exterior-painting" },
+  { name: "Trim & Finish Work", href: "/services/trim-finish-work" },
+  { name: "Deck & Fence Staining", href: "/services/deck-staining" },
+];
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [moreOpen, setMoreOpen] = useState(false);
-  const [mobilePrimaryOpen, setMobilePrimaryOpen] = useState(true);
-  const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(true);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -25,17 +31,14 @@ export default function Header() {
   /* ── Close menus on route change ── */
   useEffect(() => {
     setMobileOpen(false);
-    setMoreOpen(false);
+    setServicesOpen(false);
   }, [pathname]);
 
-  /* ── Close "More" dropdown when clicking outside ── */
+  /* ── Close Services dropdown when clicking outside ── */
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(e.target as Node)
-      ) {
-        setMoreOpen(false);
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setServicesOpen(false);
       }
     }
     document.addEventListener("mousedown", handleClickOutside);
@@ -45,15 +48,10 @@ export default function Header() {
   /* ── Lock body scroll when mobile menu is open ── */
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
+    return () => { document.body.style.overflow = ""; };
   }, [mobileOpen]);
 
-  const isActive = (href: string) =>
-    href !== "#" && pathname.startsWith(href);
-
-  const isAnyServiceActive = pathname.startsWith("/services");
+  const isActive = (href: string) => href !== "#" && pathname.startsWith(href);
 
   return (
     <>
@@ -80,56 +78,39 @@ export default function Header() {
             </Link>
 
             {/* ── Desktop nav ── */}
-            <nav
-              className="hidden xl:flex items-center gap-0.5"
-              aria-label="Primary navigation"
-            >
-              {/* Primary service links */}
-              {[
-                { name: "Interior Painting", href: "/services/interior-painting" },
-                { name: "Exterior Painting", href: "/services/exterior-painting" },
-                { name: "Trim & Finish", href: "/services/trim-finish-work" },
-                { name: "Deck Staining", href: "/services/deck-staining" },
-              ].map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`px-3 py-2 text-sm font-medium rounded-sm transition-colors whitespace-nowrap ${
-                    isActive(link.href)
-                      ? "text-navy bg-cream"
-                      : "text-slate-600 hover:text-navy hover:bg-cream"
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              ))}
+            <nav className="hidden xl:flex items-center gap-0.5" aria-label="Primary navigation">
 
-              {/* ── More Services dropdown ── */}
+              {/* ── Services dropdown ── */}
               <div className="relative" ref={dropdownRef}>
                 <button
-                  onClick={() => setMoreOpen((v) => !v)}
+                  onClick={() => setServicesOpen((v) => !v)}
                   className={`flex items-center gap-1 px-3 py-2 text-sm font-medium rounded-sm transition-colors cursor-pointer whitespace-nowrap ${
-                    isAnyServiceActive &&
-                    !pathname.match(
-                      /\/services\/(interior-painting|exterior-painting|trim-finish-work|deck-staining)/
-                    )
+                    isActive("/services")
                       ? "text-navy bg-cream"
                       : "text-slate-600 hover:text-navy hover:bg-cream"
                   }`}
-                  aria-expanded={moreOpen}
+                  aria-expanded={servicesOpen}
                   aria-haspopup="true"
                 >
-                  More Services
+                  Services
                   <ChevronDown
                     size={13}
-                    className={`transition-transform duration-200 ${
-                      moreOpen ? "rotate-180" : ""
-                    }`}
+                    className={`transition-transform duration-200 ${servicesOpen ? "rotate-180" : ""}`}
                   />
                 </button>
 
-                {moreOpen && (
-                  <div className="absolute top-full left-0 mt-1 w-52 bg-white border border-slate-100 shadow-xl rounded-sm py-1 z-50">
+                {servicesOpen && (
+                  <div className="absolute top-full left-0 mt-1 w-56 bg-white border border-slate-100 shadow-xl rounded-sm py-1 z-50">
+                    {PRIMARY_LINKS.map((link) => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        className="block px-4 py-2.5 text-sm text-slate-700 hover:bg-cream hover:text-navy transition-colors"
+                      >
+                        {link.name}
+                      </Link>
+                    ))}
+                    <div className="my-1 border-t border-slate-100" />
                     {SECONDARY_SERVICES.map((service) => (
                       <Link
                         key={service.id}
@@ -216,26 +197,22 @@ export default function Header() {
           aria-label="Mobile navigation"
         >
           <nav className="max-w-screen-xl mx-auto px-5 pb-10 pt-4">
-            {/* Primary Services */}
+
+            {/* Services (all) */}
             <div className="mb-2">
               <button
-                onClick={() => setMobilePrimaryOpen((v) => !v)}
+                onClick={() => setMobileServicesOpen((v) => !v)}
                 className="flex items-center justify-between w-full py-3 border-b border-slate-100 text-xs font-semibold uppercase tracking-widest text-slate-400 cursor-pointer"
               >
-                Painting &amp; Finishing Services
+                Services
                 <ChevronDown
                   size={14}
-                  className={`transition-transform ${mobilePrimaryOpen ? "rotate-180" : ""}`}
+                  className={`transition-transform ${mobileServicesOpen ? "rotate-180" : ""}`}
                 />
               </button>
-              {mobilePrimaryOpen && (
+              {mobileServicesOpen && (
                 <div className="pt-1">
-                  {[
-                    { name: "Interior Painting", href: "/services/interior-painting" },
-                    { name: "Exterior Painting", href: "/services/exterior-painting" },
-                    { name: "Trim & Finish Work", href: "/services/trim-finish-work" },
-                    { name: "Deck Staining & Refinishing", href: "/services/deck-staining" },
-                  ].map((link) => (
+                  {PRIMARY_LINKS.map((link) => (
                     <Link
                       key={link.href}
                       href={link.href}
@@ -244,24 +221,11 @@ export default function Header() {
                       {link.name}
                     </Link>
                   ))}
-                </div>
-              )}
-            </div>
-
-            {/* More Services */}
-            <div className="mb-2">
-              <button
-                onClick={() => setMobileMoreOpen((v) => !v)}
-                className="flex items-center justify-between w-full py-3 border-b border-slate-100 text-xs font-semibold uppercase tracking-widest text-slate-400 cursor-pointer"
-              >
-                Additional Services
-                <ChevronDown
-                  size={14}
-                  className={`transition-transform ${mobileMoreOpen ? "rotate-180" : ""}`}
-                />
-              </button>
-              {mobileMoreOpen && (
-                <div className="pt-1">
+                  <div className="py-2 px-1 mt-1">
+                    <span className="text-[10px] font-semibold uppercase tracking-widest text-slate-400">
+                      Additional Services
+                    </span>
+                  </div>
                   {SECONDARY_SERVICES.map((service) => (
                     <Link
                       key={service.id}

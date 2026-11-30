@@ -11,27 +11,27 @@ const reasons = [
   {
     icon: Paintbrush,
     title: "Prep work first, always",
-    body: "The stuff you don't see — sanding, patching, priming, protecting surfaces — is what makes the finish hold up. We don't skip it.",
+    body: "The stuff you don't see — sanding, patching, priming, protecting surfaces — is what makes the finish hold up. Nothing gets skipped.",
   },
   {
     icon: CheckCircle,
-    title: "We cut clean lines",
-    body: "Masking tape and patience. Edges are where paint jobs look good or fall apart, and we take our time getting them right.",
+    title: "Clean lines, every time",
+    body: "Masking tape and patience. Edges are where paint jobs look good or fall apart, and every edge gets the time it needs.",
   },
   {
     icon: MessageSquare,
     title: "No guessing on your end",
-    body: "You'll know when we're showing up, what we're doing that day, and when we're wrapping up. We keep the site clean and get back to you when you have questions.",
+    body: "You'll know when work starts, what's happening that day, and when it wraps up. The site stays clean throughout, and questions get answered.",
   },
   {
     icon: ClipboardList,
     title: "Products built for New England",
-    body: "We use exterior coatings that are rated for freeze-thaw cycles and humidity — not whatever's cheapest. It makes a real difference in how long the work holds up.",
+    body: "Exterior coatings rated for freeze-thaw cycles and humidity — not whatever's cheapest. The right product makes a real difference in how long the work holds up.",
   },
   {
     icon: User,
-    title: "You deal with us directly",
-    body: "No subcontractors, no crews you've never met. From the estimate to the final walkthrough, it's the same people.",
+    title: "One person, start to finish",
+    body: "No subcontractors, no crews you've never met. From the estimate to the final walkthrough, it's the same person on the job.",
   },
 ];
 
@@ -46,8 +46,8 @@ export default function WhyChooseUs() {
           {/* Left: header + intro */}
           <div>
             <SectionHeader
-              eyebrow="How We Work"
-              heading="What you can expect from us"
+              eyebrow="The Process"
+              heading="What you can expect"
               subheading="No surprises, no upselling. Just straight work done the right way."
               align="left"
               headingAs="h2"

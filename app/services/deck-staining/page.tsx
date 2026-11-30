@@ -27,32 +27,32 @@ const faqs = [
   {
     question: "How often should a deck be re-stained?",
     answer:
-      "Most wood decks benefit from re-staining every two to three years, depending on the product used, wood species, sun and rain exposure, and foot traffic. Decks in full sun typically need attention sooner than shaded ones. During your estimate, we'll assess the current condition and give you an honest recommendation.",
+      "Most wood decks benefit from re-staining every two to three years, depending on the product used, wood species, sun and rain exposure, and foot traffic. Decks in full sun typically need attention sooner than shaded ones. During the estimate, the current condition is assessed and an honest recommendation is provided.",
   },
   {
     question: "What's the difference between solid and semi-transparent stain?",
     answer:
-      "Solid stains provide full color coverage and hide the wood grain, similar to paint. Semi-transparent stains allow the natural grain and texture of the wood to show through while still adding color and protection. Transparent finishes are essentially clear sealers that protect without adding color. The right choice depends on the condition of your wood and your aesthetic preference.",
+      "Solid stains provide full color coverage and hide the wood grain, similar to paint. Semi-transparent stains allow the natural grain and texture of the wood to show through while still adding color and protection. Transparent finishes are essentially clear sealers that protect without adding color. The right choice depends on the condition of the wood and your aesthetic preference.",
   },
   {
     question: "Can you stain a deck that's been previously painted?",
     answer:
-      "This depends on the condition of the existing coating. In many cases, old paint or solid stain needs to be stripped before a new product can be applied properly. We'll assess this during the estimate and let you know what's involved.",
+      "This depends on the condition of the existing coating. In many cases, old paint or solid stain needs to be stripped before a new product can be applied properly. This is assessed during the estimate so you know upfront what's involved.",
   },
   {
     question: "Do I need to do anything to prepare for deck staining?",
     answer:
-      "We handle the cleaning and preparation. If you have planters, furniture, or other items on the deck, please move them off beforehand. We'll handle the rest.",
+      "Cleaning and preparation are handled on-site. If you have planters, furniture, or other items on the deck, please move them off beforehand. Everything else is taken care of.",
   },
   {
     question: "Do you stain fences as well as decks?",
     answer:
-      "Yes. We handle wood fences using the same process — cleaning, light sanding where needed, and stain application. If you have both a deck and a fence to do, we can take care of them in the same visit.",
+      "Yes. Wood fences are handled using the same process — cleaning, light sanding where needed, and stain application. If there's both a deck and a fence, they can be taken care of in the same visit.",
   },
   {
     question: "How long should I stay off the deck after staining?",
     answer:
-      "Most stains are dry to the touch within a few hours but benefit from 24 to 48 hours before heavy foot traffic. We'll give you specific guidance based on the product we use and weather conditions at the time.",
+      "Most stains are dry to the touch within a few hours but benefit from 24 to 48 hours before heavy foot traffic. Specific guidance is provided based on the product used and weather conditions at the time.",
   },
 ];
 
@@ -140,9 +140,9 @@ export default function DeckStainingPage() {
                   product for the condition and species of wood.
                 </p>
                 <p>
-                  Whether you have a new deck that needs its first treatment, a
-                  weathered fence that needs to be brought back to life, or
-                  both, we can handle them together in a single visit.
+                  Whether a new deck needs its first treatment, a weathered
+                  fence needs to be brought back to life, or both — decks and
+                  fences can be handled together in a single visit.
                 </p>
               </div>
             </div>
@@ -209,7 +209,7 @@ export default function DeckStainingPage() {
         </div>
       </section>
 
-      <CTABanner heading="Ready to Restore Your Deck or Fence?" subheading="Contact us for a free estimate. We'll assess the condition of your wood and recommend the right approach." />
+      <CTABanner heading="Ready to Restore Your Deck or Fence?" subheading="Request a free estimate — the condition of your wood gets assessed and the right approach gets recommended." />
     </>
   );
 }

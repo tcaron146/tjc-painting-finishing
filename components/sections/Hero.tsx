@@ -36,7 +36,7 @@ export default function Hero() {
 
           {/* H1 */}
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-white leading-tight mb-6">
-            We paint homes.<br />We get the details right.
+            Painting homes.<br />Getting the details right.
           </h1>
 
           {/* Supporting copy */}

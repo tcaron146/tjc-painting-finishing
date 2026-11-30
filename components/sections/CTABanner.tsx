@@ -11,7 +11,7 @@ interface CTABannerProps {
 
 export default function CTABanner({
   heading = "Have a project in mind?",
-  subheading = "Get in touch for a free estimate. We'll come out, take a look, and give you a straight answer.",
+  subheading = "Get in touch for a free estimate. Every estimate starts with an on-site visit and a straight answer.",
   primaryLabel = "Request a Free Estimate",
   primaryHref = "/contact",
 }: CTABannerProps) {

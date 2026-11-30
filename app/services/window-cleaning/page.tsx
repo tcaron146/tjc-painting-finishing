@@ -23,15 +23,15 @@ const included = [
 const benefits = [
   {
     title: "Part of a Paint Project or On Its Own",
-    body: "Window cleaning pairs naturally with exterior painting — fresh paint looks significantly better alongside clean glass. We can coordinate both in a single visit or handle windows as a standalone service.",
+    body: "Window cleaning pairs naturally with exterior painting — fresh paint looks significantly better alongside clean glass. Both can be coordinated in a single visit, or windows can be handled as a standalone service.",
   },
   {
     title: "Interior and Exterior in One Visit",
-    body: "We clean both sides of every window so you're not left with clean outsides and smudged insides — or the other way around. One visit covers everything.",
+    body: "Both sides of every window are cleaned — no clean outsides with smudged insides, or the other way around. One visit covers everything.",
   },
   {
     title: "Streak-Free Results",
-    body: "We use professional squeegees and cleaning solution — not paper towels and spray bottles. The difference in the finished result is obvious.",
+    body: "Professional squeegees and cleaning solution — not paper towels and spray bottles. The difference in the finished result is obvious.",
   },
 ];
 
@@ -39,7 +39,7 @@ const faqs = [
   {
     question: "Do you clean both the inside and outside of windows?",
     answer:
-      "Yes. Our standard service covers both interior and exterior glass, as well as sills and frames. If you only need exterior cleaning — for example, as part of a painting project prep — we can limit the scope to that.",
+      "Yes. Standard service covers both interior and exterior glass, as well as sills and frames. If only exterior cleaning is needed — for example, as part of a painting project prep — the scope can be limited to that.",
   },
   {
     question: "How often should windows be professionally cleaned?",
@@ -49,7 +49,7 @@ const faqs = [
   {
     question: "Can you clean windows on upper floors?",
     answer:
-      "Yes, depending on the height and access. We handle windows accessible by ladder for most residential properties. For very tall or awkward-access windows, we'll assess during the estimate.",
+      "Yes, depending on the height and access. Windows accessible by ladder are handled for most residential properties. For very tall or awkward-access windows, this is assessed during the estimate.",
   },
   {
     question: "Should I clean my windows before exterior painting?",
@@ -139,14 +139,14 @@ export default function WindowCleaningPage() {
                 <p>
                   TJC Painting &amp; Finishing provides professional window
                   cleaning as a standalone service and as a natural complement
-                  to any exterior painting or washing project. We clean both
-                  sides of every window, wipe down sills and frames, and handle
-                  screens in the same visit.
+                  to any exterior painting or washing project. Both sides of
+                  every window are cleaned, sills and frames wiped down, all in
+                  one visit.
                 </p>
                 <p>
-                  Whether you&apos;re getting ready to list a home, want clean windows
-                  heading into fall, or are finishing up an exterior painting
-                  project, we can help.
+                  Whether getting ready to list a home, wanting clean windows
+                  heading into fall, or finishing up an exterior painting
+                  project, it can all be taken care of.
                 </p>
               </div>
             </div>
@@ -188,7 +188,7 @@ export default function WindowCleaningPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Our Approach"
-            heading="What We Do Differently"
+            heading="The Approach"
             align="center"
             headingAs="h2"
           />
@@ -259,7 +259,7 @@ export default function WindowCleaningPage() {
 
       <CTABanner
         heading="Ready for Cleaner Windows?"
-        subheading="Request a free estimate — we'll assess your home and let you know what's involved."
+        subheading="Request a free estimate — every estimate includes an assessment of your home and a clear picture of what's involved."
       />
     </>
   );

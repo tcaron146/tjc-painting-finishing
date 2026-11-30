@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { MapPin, ArrowRight, CheckCircle } from "lucide-react";
+import { MapPin, ArrowRight } from "lucide-react";
 import SectionHeader from "@/components/ui/SectionHeader";
 import CTABanner from "@/components/sections/CTABanner";
 import { buildLocationMetadata } from "@/lib/metadata";
@@ -192,16 +192,6 @@ export default async function LocationPage({ params }: PageProps) {
   const loc = LOCATIONS.find((l) => l.slug === slug);
   if (!loc) notFound();
 
-  const context = localContext[slug] ?? {
-    intro: `TJC Painting & Finishing provides professional residential painting and finish work for homeowners in ${loc.name}, MA.`,
-    considerations: [
-      "Full range of residential home styles",
-      "New England climate demands quality exterior coatings",
-      "Interior and exterior painting available",
-      "Deck staining, pressure washing, and gutter cleaning also available",
-    ],
-  };
-
   const schema = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -252,49 +242,22 @@ export default async function LocationPage({ params }: PageProps) {
         </div>
       </section>
 
-      {/* ── Local intro ── */}
+      {/* ── Intro ── */}
       <section className="bg-white py-16 sm:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="lg:grid lg:grid-cols-2 lg:gap-16">
-            <div>
-              <h2 className="font-serif text-3xl sm:text-4xl text-navy mb-6 leading-tight">
-                TJC Painting &amp; Finishing Serves {loc.name} Homeowners
-              </h2>
-              <div className="space-y-4 text-slate-600 text-base leading-relaxed">
-                <p>{context.intro}</p>
-                <p>
-                  Whether you&apos;re looking to refresh your home&apos;s interior, protect the exterior before winter, or handle seasonal maintenance like gutter cleaning and pressure washing, TJC Painting &amp; Finishing provides reliable, professional service for the full range of residential needs.
-                </p>
-                <p>
-                  We serve {loc.name} as part of our broader service territory across the North Shore and Merrimack Valley. Contact us to discuss your project and request a free estimate.
-                </p>
-              </div>
-              <div className="mt-8">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 bg-navy text-white font-semibold px-7 py-3.5 rounded-sm hover:bg-navy-light transition-colors text-sm"
-                >
-                  Request a Free Estimate in {loc.name}
-                  <ArrowRight size={14} />
-                </Link>
-              </div>
-            </div>
-            <div className="mt-12 lg:mt-0">
-              <div className="bg-cream rounded-sm p-8">
-                <h3 className="font-sans text-sm font-semibold uppercase tracking-widest text-navy mb-6">
-                  Local Considerations for {loc.name} Homes
-                </h3>
-                <ul className="space-y-3">
-                  {context.considerations.map((item) => (
-                    <li key={item} className="flex items-start gap-3">
-                      <CheckCircle size={16} className="text-sage-dark mt-0.5 shrink-0" />
-                      <span className="text-sm text-slate-700 leading-snug">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
+          <h2 className="font-serif text-3xl sm:text-4xl text-navy mb-6 leading-tight">
+            Residential Painting &amp; Finish Work in {loc.name}
+          </h2>
+          <p className="text-slate-600 text-base leading-relaxed mb-8">
+            TJC Painting &amp; Finishing provides residential painting and finish work for homeowners in {loc.name} and the surrounding area. Interior painting, exterior painting, trim work, deck staining, and exterior maintenance — available throughout the region.
+          </p>
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2 bg-navy text-white font-semibold px-7 py-3.5 rounded-sm hover:bg-navy-light transition-colors text-sm"
+          >
+            Request a Free Estimate in {loc.name}
+            <ArrowRight size={14} />
+          </Link>
         </div>
       </section>
 
@@ -303,8 +266,8 @@ export default async function LocationPage({ params }: PageProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow={`Services in ${loc.name}`}
-            heading="What We Offer"
-            subheading={`TJC Painting & Finishing provides the following services to homeowners in ${loc.name}, MA.`}
+            heading="Services Available"
+            subheading={`Painting and home services available to homeowners in ${loc.name}, MA.`}
             align="center"
             headingAs="h2"
           />
@@ -360,7 +323,7 @@ export default async function LocationPage({ params }: PageProps) {
 
       <CTABanner
         heading={`Ready to Get Started in ${loc.name}?`}
-        subheading="Request a free estimate. We'll visit your property and provide a clear written quote — no pressure, no obligation."
+        subheading="Request a free estimate — every estimate includes a site visit and a clear written quote. No pressure, no obligation."
       />
     </>
   );

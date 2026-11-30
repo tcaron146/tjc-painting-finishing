@@ -27,11 +27,11 @@ const included = [
 const benefits = [
   {
     title: "New England Weather Demands More",
-    body: "Freeze-thaw cycles, humidity, and intense UV exposure put more stress on exterior coatings than most climates. We use paints and primers formulated specifically for cold-weather performance and long-term adhesion.",
+    body: "Freeze-thaw cycles, humidity, and intense UV exposure put more stress on exterior coatings than most climates. Paints and primers used are formulated specifically for cold-weather performance and long-term adhesion.",
   },
   {
     title: "Preparation Is Everything Outside",
-    body: "Failing paint needs to come off before new paint goes on. We scrape, sand, and prime deteriorated areas properly — because painting over a bad surface just delays the problem.",
+    body: "Failing paint needs to come off before new paint goes on. Deteriorated areas are scraped, sanded, and primed properly — because painting over a bad surface just delays the problem.",
   },
   {
     title: "Protection Beyond Appearance",
@@ -39,7 +39,7 @@ const benefits = [
   },
   {
     title: "Timing and Conditions Matter",
-    body: "We schedule exterior projects when temperature and humidity conditions are right for the product being applied. Painting in the wrong conditions leads to premature failure — and we don't do that.",
+    body: "Exterior projects are scheduled when temperature and humidity conditions are right for the product being applied. No painting happens if the forecast is unfavorable — doing it wrong just means doing it again sooner.",
   },
 ];
 
@@ -47,27 +47,27 @@ const faqs = [
   {
     question: "What's the best time of year for exterior painting in Massachusetts?",
     answer:
-      "Late spring through early fall generally offers the best conditions — consistent temperatures above 50°F and low humidity. That said, we can work earlier or later in the season with the right materials and conditions. We won't paint if the forecast is unfavorable.",
+      "Late spring through early fall generally offers the best conditions — consistent temperatures above 50°F and low humidity. Work can happen earlier or later in the season with the right materials and conditions. No painting happens if the forecast is unfavorable.",
   },
   {
     question: "How often does a home's exterior need to be repainted?",
     answer:
-      "Most homes need exterior paint every seven to ten years, though wood-sided homes or those in harsh exposures may need attention sooner. During your estimate walk-through, we'll identify areas that need extra preparation and give you an honest assessment of what's needed.",
+      "Most homes need exterior paint every seven to ten years, though wood-sided homes or those in harsh exposures may need attention sooner. During the estimate walk-through, areas that need extra preparation are identified and you'll get an honest assessment of what's needed.",
   },
   {
     question: "Do you pressure wash before painting?",
     answer:
-      "Yes. We clean the exterior thoroughly before any paint goes on. Painting over dirt, mildew, or chalk is one of the fastest ways to cause premature paint failure.",
+      "Yes. The exterior is cleaned thoroughly before any paint goes on. Painting over dirt, mildew, or chalk is one of the fastest ways to cause premature paint failure.",
   },
   {
     question: "Can you match the existing color of my house?",
     answer:
-      "In most cases, yes. We can work from a paint specification you have, take a sample to a paint store for matching, or help you choose something new if you're looking to change the color.",
+      "In most cases, yes. Working from a paint specification, taking a sample to a paint store for matching, or helping choose something new are all options depending on what you need.",
   },
   {
     question: "Do I need to be home during exterior painting?",
     answer:
-      "Not necessarily. As long as we have access to the perimeter of the home, most exterior projects can proceed without anyone present. We'll communicate with you throughout and let you know when we need you involved.",
+      "Not necessarily. As long as there is access to the perimeter of the home, most exterior projects can proceed without anyone present. Updates are provided throughout, and you'll be contacted when any decisions are needed.",
   },
 ];
 
@@ -157,15 +157,15 @@ export default function ExteriorPaintingPage() {
                 </p>
                 <p>
                   TJC Painting &amp; Finishing approaches exterior projects with
-                  the depth of preparation they require. We don't cut corners on washing,
-                  scraping, or priming — because those steps are what determine
-                  whether a paint job lasts three years or ten.
+                  the depth of preparation they require. No shortcuts on washing,
+                  scraping, or priming — those steps are what determine whether
+                  a paint job lasts three years or ten.
                 </p>
                 <p>
-                  From Cape Cod cottages to large colonials, we work on the full
-                  range of residential properties you find across the North Shore
-                  and Merrimack Valley, tailoring our materials and methods to
-                  the specific demands of each home.
+                  From Cape Cod cottages to large colonials, the full range of
+                  residential properties across the North Shore and Merrimack
+                  Valley is covered — with materials and methods tailored to the
+                  specific demands of each home.
                 </p>
               </div>
             </div>
@@ -275,7 +275,7 @@ export default function ExteriorPaintingPage() {
 
       <CTABanner
         heading="Ready for a Fresh Exterior?"
-        subheading="Request a free estimate and we'll assess your home's exterior, discuss your options, and provide a clear written quote."
+        subheading="Request a free estimate — every estimate includes an exterior assessment, a discussion of options, and a clear written quote."
       />
     </>
   );

@@ -26,11 +26,11 @@ const included = [
 const benefits = [
   {
     title: "Trim Work Is Where Quality Shows",
-    body: "Walls are easy to cover, but trim reveals skill. Brush marks, uneven edges, and sloppy cuts are immediately visible — especially in natural light. We take the time to do it right.",
+    body: "Walls are easy to cover, but trim reveals skill. Brush marks, uneven edges, and sloppy cuts are immediately visible — especially in natural light. Every edge gets the time it needs.",
   },
   {
     title: "Proper Prep on Wood Surfaces",
-    body: "Wood trim requires specific prep: sanding glossy surfaces, filling nail holes and cracks, and applying primer where the existing finish has worn. We don't skip steps that affect how the topcoat bonds.",
+    body: "Wood trim requires specific prep: sanding glossy surfaces, filling nail holes and cracks, and applying primer where the existing finish has worn. No steps are skipped that affect how the topcoat bonds.",
   },
   {
     title: "Interior and Exterior",
@@ -38,7 +38,7 @@ const benefits = [
   },
   {
     title: "Part of a Larger Project or on Its Own",
-    body: "We handle trim work as part of a full interior or exterior painting project, or as a standalone service when woodwork is the only thing that needs attention. Either way, you get the same finished quality.",
+    body: "Trim work is handled as part of a full interior or exterior painting project, or as a standalone service when woodwork is the only thing that needs attention. Either way, the finished quality is the same.",
   },
 ];
 
@@ -161,9 +161,9 @@ export default function TrimFinishWorkPage() {
                   tools.
                 </p>
                 <p>
-                  Whether you need trim work as part of a larger interior or
-                  exterior painting project, or just want worn woodwork refreshed
-                  without touching the walls, we can help.
+                  Whether trim work is part of a larger interior or exterior
+                  painting project, or worn woodwork just needs refreshing
+                  without touching the walls, it can be handled either way.
                 </p>
               </div>
             </div>
@@ -276,7 +276,7 @@ export default function TrimFinishWorkPage() {
 
       <CTABanner
         heading="Ready to Get the Details Right?"
-        subheading="Request a free estimate and we'll walk through the trim and finish work your project needs."
+        subheading="Request a free estimate — every estimate includes a walk-through of the trim and finish work the project needs."
       />
     </>
   );

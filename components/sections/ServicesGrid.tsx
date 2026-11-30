@@ -34,9 +34,9 @@ export default function ServicesGrid() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <SectionHeader
-          eyebrow="What We Do"
+          eyebrow="The Work"
           heading="Painting & Finishing for Massachusetts Homes"
-          subheading="Painting and finish work are what we focus on. Everything else follows from getting those right."
+          subheading="Painting and finish work are the focus. Everything else follows from getting those right."
           align="center"
           headingAs="h2"
         />

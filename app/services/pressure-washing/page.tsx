@@ -36,17 +36,17 @@ const faqs = [
   {
     question: "Can pressure washing damage my siding?",
     answer:
-      "High-pressure washing can damage some types of siding if done improperly. We use the appropriate pressure settings for each surface and always direct water downward — never upward under siding seams, which can force water behind the panels. For most vinyl or fiber cement siding, we recommend soft washing instead.",
+      "High-pressure washing can damage some types of siding if done improperly. Appropriate pressure settings are used for each surface, and water is always directed downward — never upward under siding seams, which can force water behind the panels. For most vinyl or fiber cement siding, soft washing is the better approach.",
   },
   {
     question: "Should I pressure wash before painting the exterior?",
     answer:
-      "Yes. Painting over a dirty surface compromises adhesion and can trap contaminants under the new finish. Pressure washing is a standard part of our exterior painting preparation process.",
+      "Yes. Painting over a dirty surface compromises adhesion and can trap contaminants under the new finish. Pressure washing is a standard part of exterior painting preparation.",
   },
   {
     question: "Do you treat for algae and mildew as part of the service?",
     answer:
-      "Yes. We use appropriate cleaning solutions as part of the pressure washing process to kill and remove algae, mildew, and mold from surfaces. This is especially important on north-facing or shaded areas that tend to stay damp.",
+      "Yes. Appropriate cleaning solutions are used as part of the pressure washing process to kill and remove algae, mildew, and mold from surfaces. This is especially important on north-facing or shaded areas that tend to stay damp.",
   },
 ];
 
@@ -90,13 +90,13 @@ export default function PressureWashingPage() {
               <h2 className="font-serif text-3xl sm:text-4xl text-navy mb-6 leading-tight">Remove Years of Buildup in a Single Visit</h2>
               <div className="space-y-4 text-slate-600 text-base leading-relaxed">
                 <p>Driveways, walkways, and patios accumulate years of dirt, algae, motor oil, and weathering that regular rain doesn't wash away. Pressure washing removes that buildup quickly and dramatically — the difference before and after is often striking.</p>
-                <p>TJC Painting &amp; Finishing provides residential pressure washing services across the North Shore and Merrimack Valley, using professional-grade equipment and appropriate cleaning solutions for each surface. We&apos;re careful about pressure settings and technique — using too much pressure on the wrong surface does more harm than good.</p>
-                <p>Pressure washing is also an important step before painting, staining, or sealing any exterior surface. We include it as part of our standard preparation for exterior painting and deck staining projects.</p>
+                <p>TJC Painting &amp; Finishing provides residential pressure washing services across the North Shore and Merrimack Valley, using professional-grade equipment and appropriate cleaning solutions for each surface. Pressure settings and technique are chosen carefully — too much pressure on the wrong surface does more harm than good.</p>
+                <p>Pressure washing is also an important step before painting, staining, or sealing any exterior surface. It is included as standard preparation for exterior painting and deck staining projects.</p>
               </div>
             </div>
             <div className="mt-10 lg:mt-0">
               <div className="bg-cream rounded-sm p-8">
-                <h3 className="font-sans text-sm font-semibold uppercase tracking-widest text-navy mb-6">Surfaces We Clean</h3>
+                <h3 className="font-sans text-sm font-semibold uppercase tracking-widest text-navy mb-6">Surfaces Cleaned</h3>
                 <ul className="space-y-3">
                   {surfaces.map((item) => (
                     <li key={item} className="flex items-start gap-3">
@@ -146,7 +146,7 @@ export default function PressureWashingPage() {
         </div>
       </section>
 
-      <CTABanner heading="Ready to Clean Up Your Property?" subheading="Contact us for a free estimate. Most pressure washing projects can be completed in a single day." />
+      <CTABanner heading="Ready to Clean Up Your Property?" subheading="Get in touch for a free estimate. Most pressure washing projects can be completed in a single day." />
     </>
   );
 }

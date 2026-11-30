@@ -306,7 +306,7 @@ export default function EstimateForm() {
             "Submit Estimate Request"
           )}
         </button>
-        <p className="mt-3 text-xs text-slate-400">We respond within one business day.</p>
+        <p className="mt-3 text-xs text-slate-400">Responses within one business day.</p>
       </div>
     </form>
   );
