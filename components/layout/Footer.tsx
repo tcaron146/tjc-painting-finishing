@@ -145,38 +145,7 @@ export default function Footer() {
           </div>
 
           {/* ── Column 4: Contact ── */}
-          <div>
-            <h3 className="font-sans text-xs font-semibold uppercase tracking-widest text-powder mb-5">
-              Contact
-            </h3>
-            <ul className="space-y-4">
-              <li>
-                <a
-                  href={BUSINESS.phoneHref}
-                  className="flex items-start gap-3 text-sm text-white/70 hover:text-white transition-colors"
-                  aria-label={`Call us at ${BUSINESS.phone}`}
-                >
-                  <Phone size={15} className="mt-0.5 shrink-0 text-powder" />
-                  {BUSINESS.phone}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`mailto:${BUSINESS.email}`}
-                  className="flex items-start gap-3 text-sm text-white/70 hover:text-white transition-colors"
-                >
-                  <Mail size={15} className="mt-0.5 shrink-0 text-powder" />
-                  {BUSINESS.email}
-                </a>
-              </li>
-              <li className="flex items-start gap-3 text-sm text-white/70">
-                <MapPin size={15} className="mt-0.5 shrink-0 text-powder" />
-                <span>
-                  Serving the North Shore &amp; Merrimack Valley, MA
-                </span>
-              </li>
-            </ul>
-
+          <div>            
             <div className="mt-8">
               <Link
                 href="/contact"

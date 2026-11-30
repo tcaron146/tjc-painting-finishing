@@ -73,13 +73,15 @@ export default function Hero() {
               <Star size={15} className="text-powder shrink-0" />
               Locally Owned &amp; Operated
             </div>
-            <a
-              href={BUSINESS.phoneHref}
-              className="flex items-center gap-2 text-white/70 hover:text-white text-sm transition-colors"
-            >
-              <Phone size={15} className="text-powder shrink-0" />
-              {BUSINESS.phone}
-            </a>
+            {BUSINESS.phone && (
+              <a
+                href={BUSINESS.phoneHref}
+                className="flex items-center gap-2 text-white/70 hover:text-white text-sm transition-colors"
+              >
+                <Phone size={15} className="text-powder shrink-0" />
+                {BUSINESS.phone}
+              </a>
+            )}
           </div>
         </div>
       </div>

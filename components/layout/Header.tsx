@@ -148,14 +148,16 @@ export default function Header() {
 
             {/* ── Desktop right: phone + CTA ── */}
             <div className="hidden xl:flex items-center gap-4 flex-shrink-0">
-              <a
-                href={BUSINESS.phoneHref}
-                className="flex items-center gap-1.5 text-sm font-medium text-navy hover:text-navy-light transition-colors"
-                aria-label={`Call us at ${BUSINESS.phone}`}
-              >
-                <Phone size={14} />
-                {BUSINESS.phone}
-              </a>
+              {BUSINESS.phone && (
+                <a
+                  href={BUSINESS.phoneHref}
+                  className="flex items-center gap-1.5 text-sm font-medium text-navy hover:text-navy-light transition-colors"
+                  aria-label={`Call us at ${BUSINESS.phone}`}
+                >
+                  <Phone size={14} />
+                  {BUSINESS.phone}
+                </a>
+              )}
               <Link
                 href="/contact"
                 className="bg-navy text-white text-sm font-semibold px-4 py-2.5 rounded-sm hover:bg-navy-light transition-colors whitespace-nowrap"
@@ -166,13 +168,15 @@ export default function Header() {
 
             {/* ── Mobile: phone + hamburger ── */}
             <div className="flex xl:hidden items-center gap-2">
-              <a
-                href={BUSINESS.phoneHref}
-                className="text-navy p-2 hover:bg-cream rounded-sm transition-colors"
-                aria-label={`Call ${BUSINESS.phone}`}
-              >
-                <Phone size={19} />
-              </a>
+              {BUSINESS.phone && (
+                <a
+                  href={BUSINESS.phoneHref}
+                  className="text-navy p-2 hover:bg-cream rounded-sm transition-colors"
+                  aria-label={`Call ${BUSINESS.phone}`}
+                >
+                  <Phone size={19} />
+                </a>
+              )}
               <button
                 onClick={() => setMobileOpen((v) => !v)}
                 className="text-navy p-2 hover:bg-cream rounded-sm transition-colors cursor-pointer"
@@ -262,13 +266,15 @@ export default function Header() {
               >
                 Request a Free Estimate
               </Link>
-              <a
-                href={BUSINESS.phoneHref}
-                className="flex items-center justify-center gap-2 w-full border-2 border-navy text-navy font-semibold py-4 rounded-sm hover:bg-cream transition-colors"
-              >
-                <Phone size={16} />
-                {BUSINESS.phone}
-              </a>
+              {BUSINESS.phone && (
+                <a
+                  href={BUSINESS.phoneHref}
+                  className="flex items-center justify-center gap-2 w-full border-2 border-navy text-navy font-semibold py-4 rounded-sm hover:bg-cream transition-colors"
+                >
+                  <Phone size={16} />
+                  {BUSINESS.phone}
+                </a>
+              )}
             </div>
           </nav>
         </div>

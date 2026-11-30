@@ -6,9 +6,9 @@ export const BUSINESS = {
   name: "TJC Painting & Finishing",
   legalName: "TJC Painting & Finishing",
   tagline: "Residential Painting & Finish Work",
-  phone: "(555) 000-0000",           // ← Replace with real phone
-  phoneHref: "tel:+15550000000",    // ← Replace with real number
-  email: "info@tjcpaintingfinishing.com", // ← Replace with real email
+  phone: "",                        // ← Add real phone number before launch
+  phoneHref: "",                    // ← e.g. "tel:+19785550100"
+  email: "",                              // ← Add real email if needed
   address: {
     streetAddress: "",              // ← Replace if applicable
     addressLocality: "North Shore",
