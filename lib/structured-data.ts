@@ -26,11 +26,11 @@ export function localBusinessSchema() {
       "Interior Painting",
       "Exterior Painting",
       "Trim & Finish Work",
-      "Deck Staining",
+      "Deck & Fence Staining",
       "Soft Washing",
       "Pressure Washing",
       "Gutter Cleaning",
-      "Exterior House Cleaning",
+      "Window Cleaning",
     ],
     sameAs: [BUSINESS.social.facebook, BUSINESS.social.instagram].filter(
       (u) => u !== "#"

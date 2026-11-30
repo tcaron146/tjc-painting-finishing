@@ -1,69 +1,98 @@
 "use server";
 
-export interface EstimateFormData {
-  name: string;
-  email: string;
-  phone: string;
-  town: string;
-  address?: string;
-  service: string;
-  description: string;
-  contactMethod: "phone" | "email";
-}
+import nodemailer from "nodemailer";
 
 export type SubmitResult =
   | { success: true; message: string }
   | { success: false; error: string };
 
-export async function submitEstimate(
-  formData: EstimateFormData
-): Promise<SubmitResult> {
-  // ── Honeypot check (handled client-side, but verify server-side too) ──
-  if (!formData.name || !formData.email || !formData.phone || !formData.town) {
+export async function submitEstimate(formData: FormData): Promise<SubmitResult> {
+  // ── Honeypot check ──
+  if (formData.get("website")) return { success: false, error: "Bot detected." };
+
+  const name = (formData.get("name") as string)?.trim();
+  const email = (formData.get("email") as string)?.trim();
+  const phone = (formData.get("phone") as string)?.trim();
+  const town = (formData.get("town") as string)?.trim();
+  const address = (formData.get("address") as string)?.trim();
+  const service = (formData.get("service") as string)?.trim();
+  const description = (formData.get("description") as string)?.trim();
+  const contactMethod = (formData.get("contactMethod") as string) || "email";
+  const rawFiles = formData.getAll("files") as File[];
+  const files = rawFiles.filter((f) => f.size > 0);
+
+  // ── Validation ──
+  if (!name || !email || !phone || !town || !service) {
     return { success: false, error: "Please fill in all required fields." };
   }
-
-  // ── Basic email format check ──
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailRegex.test(formData.email)) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return { success: false, error: "Please enter a valid email address." };
   }
 
-  // ── Check if email provider is configured ──
-  const emailConfigured =
-    process.env.SMTP_HOST &&
-    process.env.SMTP_USER &&
-    process.env.SMTP_PASS &&
-    process.env.CONTACT_EMAIL;
+  const toEmail = process.env.CONTACT_EMAIL || "tcaron146@gmail.com";
 
-  if (!emailConfigured) {
-    // Development mode: log and return a development notice
-    console.log("=== ESTIMATE REQUEST (development mode — not delivered) ===");
-    console.log(JSON.stringify(formData, null, 2));
-    console.log("==========================================================");
-
+  // ── Dev mode: no SMTP credentials configured ──
+  if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
+    console.log("=== ESTIMATE REQUEST (dev mode — email not delivered) ===");
+    console.log({ name, email, phone, town, address, service, description, contactMethod, attachments: files.map((f) => f.name) });
+    console.log("=========================================================");
     return {
       success: false,
       error:
-        "DEVELOPMENT MODE: Email delivery is not yet configured. Set SMTP_HOST, SMTP_USER, SMTP_PASS, and CONTACT_EMAIL environment variables to enable form submission. Your request was logged to the server console.",
+        "DEVELOPMENT MODE: Set SMTP_USER and SMTP_PASS in .env.local to enable email delivery. Your request was logged to the server console.",
     };
   }
 
-  // ── Send email via SMTP (configure with nodemailer or Resend/Postmark) ──
-  // TODO: Implement email delivery with your preferred provider.
-  // Example: npm install nodemailer @types/nodemailer
-  // Then replace this block with actual sending logic.
-
   try {
-    // Placeholder: In production, send the email here.
-    // const nodemailer = await import('nodemailer');
-    // const transporter = nodemailer.createTransport({ ... });
-    // await transporter.sendMail({ ... });
+    const transporter = nodemailer.createTransport({
+      host: process.env.SMTP_HOST || "smtp.gmail.com",
+      port: Number(process.env.SMTP_PORT) || 587,
+      secure: false,
+      auth: {
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS,
+      },
+    });
+
+    const attachments = await Promise.all(
+      files.map(async (file) => ({
+        filename: file.name,
+        content: Buffer.from(await file.arrayBuffer()),
+        contentType: file.type,
+      }))
+    );
+
+    const body = `
+New Estimate Request — TJC Painting & Finishing
+================================================
+
+Name:              ${name}
+Email:             ${email}
+Phone:             ${phone}
+Town:              ${town}
+Address:           ${address || "—"}
+Service:           ${service}
+Preferred Contact: ${contactMethod}
+
+Project Description:
+${description || "(none provided)"}
+
+Attachments: ${attachments.length > 0 ? attachments.map((a) => a.filename).join(", ") : "None"}
+    `.trim();
+
+    await transporter.sendMail({
+      from: `"TJC Painting Website" <${process.env.SMTP_USER}>`,
+      to: toEmail,
+      replyTo: email,
+      subject: `Estimate Request — ${name} (${service})`,
+      text: body,
+      attachments,
+    });
 
     return {
       success: true,
       message:
-        "Thank you! Your estimate request has been received. We'll be in touch within one business day.",
+        "Thank you! Your request has been received. We'll be in touch within one business day.",
     };
   } catch (error) {
     console.error("Failed to send estimate email:", error);

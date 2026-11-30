@@ -31,19 +31,19 @@ export default function Hero() {
         <div className="max-w-2xl">
           {/* Eyebrow */}
           <p className="font-sans text-xs font-semibold uppercase tracking-widest text-powder mb-5">
-            North Shore &amp; Merrimack Valley, Massachusetts
+            Residential Painting &middot; Massachusetts
           </p>
 
           {/* H1 */}
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-white leading-tight mb-6">
-            Thoughtful Painting. Quality Finishes.
+            We paint homes.<br />We get the details right.
           </h1>
 
           {/* Supporting copy */}
           <p className="text-white/80 text-lg sm:text-xl leading-relaxed mb-10 max-w-xl">
-            Professional interior and exterior painting, detailed finish work,
-            and residential improvements for homeowners across the North Shore
-            and Merrimack Valley.
+            Interior and exterior painting, trim work, deck and fence staining,
+            and exterior maintenance for Massachusetts homeowners. Good prep,
+            clean work, no shortcuts.
           </p>
 
           {/* CTAs */}

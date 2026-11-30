@@ -4,7 +4,6 @@ import ServicesGrid from "@/components/sections/ServicesGrid";
 import WhyChooseUs from "@/components/sections/WhyChooseUs";
 import FeaturedWork from "@/components/sections/FeaturedWork";
 import ServiceAreasSection from "@/components/sections/ServiceAreasSection";
-import Testimonials from "@/components/sections/Testimonials";
 import CTABanner from "@/components/sections/CTABanner";
 import { localBusinessSchema } from "@/lib/structured-data";
 
@@ -42,7 +41,6 @@ export default function HomePage() {
       <WhyChooseUs />
       <FeaturedWork />
       <ServiceAreasSection />
-      <Testimonials />
       <CTABanner />
     </>
   );

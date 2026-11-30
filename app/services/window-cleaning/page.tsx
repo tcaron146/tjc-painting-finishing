@@ -8,70 +8,59 @@ import { serviceSchema, breadcrumbSchema, faqSchema } from "@/lib/structured-dat
 import { SERVICES } from "@/lib/constants";
 
 export const metadata: Metadata = buildServiceMetadata(
-  "Exterior House Cleaning",
-  "exterior-house-cleaning",
-  "Professional exterior house cleaning for homes across the North Shore and Merrimack Valley, MA. Remove dirt, algae, and buildup to restore curb appeal or prepare surfaces for painting."
+  "Window Cleaning",
+  "window-cleaning",
+  "Professional interior and exterior window cleaning for homes across the North Shore and Merrimack Valley, MA. Streak-free results on every pane."
 );
 
 const included = [
-  "Full exterior surface inspection prior to cleaning",
-  "Removal of dirt, algae, mildew, and environmental buildup",
-  "Appropriate pressure or soft-wash method based on surface type",
-  "Safe cleaning agents where needed for organic growth",
-  "Rinse and cleanup of surrounding areas",
-  "Post-cleaning walkthrough to confirm results",
+  "Interior and exterior glass cleaned on every window",
+  "Sills and frames wiped down",
+  "Streak-free finish using professional-grade squeegees and solution",
+  "Cleanup of any drips on sills or surrounding trim",
 ];
 
 const benefits = [
   {
-    title: "Prep Work Before Painting",
-    body: "A clean surface is the foundation of any quality paint job. Paint applied over dirt, chalking, or mildew won't bond properly and will fail early. We clean before we coat — every time.",
+    title: "Part of a Paint Project or On Its Own",
+    body: "Window cleaning pairs naturally with exterior painting — fresh paint looks significantly better alongside clean glass. We can coordinate both in a single visit or handle windows as a standalone service.",
   },
   {
-    title: "Right Method for the Surface",
-    body: "Not every surface should be hit with high pressure. Vinyl siding, wood, and older painted surfaces require a lower-pressure approach to avoid damage. We use the right method for each material.",
+    title: "Interior and Exterior in One Visit",
+    body: "We clean both sides of every window so you're not left with clean outsides and smudged insides — or the other way around. One visit covers everything.",
   },
   {
-    title: "Curb Appeal Without a Full Repaint",
-    body: "Sometimes a thorough cleaning is all a home needs to look significantly better. Years of grime and green algae can make a sound paint job look worn. A cleaning can extend the life of your current finish.",
-  },
-  {
-    title: "Part of a Larger Painting Project",
-    body: "If you're planning an exterior paint job, we can handle the cleaning as part of the same project — one crew, one schedule, and prep work you can trust was done correctly.",
+    title: "Streak-Free Results",
+    body: "We use professional squeegees and cleaning solution — not paper towels and spray bottles. The difference in the finished result is obvious.",
   },
 ];
 
 const faqs = [
   {
-    question: "What is exterior house cleaning?",
+    question: "Do you clean both the inside and outside of windows?",
     answer:
-      "Exterior house cleaning involves washing the outside surfaces of your home — siding, trim, soffits, and other painted or coated surfaces — to remove accumulated dirt, algae, mildew, and environmental staining. We use pressure washing or soft washing depending on what the surfaces require.",
+      "Yes. Our standard service covers both interior and exterior glass, as well as sills and frames. If you only need exterior cleaning — for example, as part of a painting project prep — we can limit the scope to that.",
   },
   {
-    question: "How is this different from pressure washing?",
+    question: "How often should windows be professionally cleaned?",
     answer:
-      "Pressure washing uses high-pressure water to remove heavy buildup from hard surfaces like driveways and walkways. Exterior house cleaning may use lower pressure (soft washing) on more delicate surfaces like wood or vinyl siding, often combined with appropriate cleaning solutions to treat organic growth.",
+      "Most homeowners find once or twice a year is sufficient — typically in spring after pollen season and in fall before winter. Homes near the coast or with heavy tree cover may benefit from more frequent cleaning.",
   },
   {
-    question: "Should I clean my house before painting?",
+    question: "Can you clean windows on upper floors?",
     answer:
-      "Yes — always. Paint applied over dirty or contaminated surfaces won't adhere properly and will fail faster than it should. Cleaning is a standard part of any responsible exterior painting preparation.",
+      "Yes, depending on the height and access. We handle windows accessible by ladder for most residential properties. For very tall or awkward-access windows, we'll assess during the estimate.",
   },
   {
-    question: "Will cleaning remove all the algae and green staining?",
+    question: "Should I clean my windows before exterior painting?",
     answer:
-      "In most cases, yes. Algae and mildew staining responds well to the right cleaning agents combined with appropriate water pressure. Some older or deeply set staining may require more than one pass, which we'll note during the initial assessment.",
-  },
-  {
-    question: "Do I need to be home during the cleaning?",
-    answer:
-      "Not necessarily. We ask that windows be closed and that any pets or children stay away from the work area while cleaning is in progress. Beyond that, most homeowners don't need to be present.",
+      "It's good practice. Clean glass makes it easier to see the condition of the surrounding trim and frames, and it means newly painted trim won't be immediately adjacent to dirty glass.",
   },
 ];
 
-export default function ExteriorHouseCleaningPage() {
+export default function WindowCleaningPage() {
   const relatedServices = SERVICES.filter(
-    (s) => s.id !== "exterior-house-cleaning"
+    (s) => s.id !== "window-cleaning"
   ).slice(0, 3);
 
   return (
@@ -81,9 +70,9 @@ export default function ExteriorHouseCleaningPage() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
             serviceSchema(
-              "Exterior House Cleaning",
-              "Professional exterior house cleaning for residential properties across the North Shore and Merrimack Valley of Massachusetts.",
-              "/services/exterior-house-cleaning"
+              "Window Cleaning",
+              "Professional interior and exterior window cleaning for residential properties across the North Shore and Merrimack Valley of Massachusetts.",
+              "/services/window-cleaning"
             )
           ),
         }}
@@ -94,8 +83,8 @@ export default function ExteriorHouseCleaningPage() {
           __html: JSON.stringify(
             breadcrumbSchema([
               { name: "Home", url: "/" },
-              { name: "Services", url: "/services/exterior-house-cleaning" },
-              { name: "Exterior House Cleaning", url: "/services/exterior-house-cleaning" },
+              { name: "Services", url: "/services/window-cleaning" },
+              { name: "Window Cleaning", url: "/services/window-cleaning" },
             ])
           ),
         }}
@@ -105,35 +94,26 @@ export default function ExteriorHouseCleaningPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(faqs)) }}
       />
 
-      {/* ── Hero — no unique photo for this service; use a solid navy band ── */}
+      {/* ── Hero ── */}
       <section className="bg-navy py-20 sm:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav className="mb-6" aria-label="Breadcrumb">
             <ol className="flex items-center gap-2 text-xs text-white/60">
               <li><Link href="/" className="hover:text-white transition-colors">Home</Link></li>
               <li aria-hidden="true">/</li>
-              <li className="text-white">Exterior House Cleaning</li>
+              <li className="text-white">Window Cleaning</li>
             </ol>
           </nav>
           <p className="font-sans text-xs font-semibold uppercase tracking-widest text-powder mb-4">
             Residential Services
           </p>
           <h1 className="font-serif text-4xl sm:text-5xl text-white leading-tight max-w-2xl">
-            Exterior House Cleaning for North Shore Homes
+            Window Cleaning for North Shore Homes
           </h1>
           <p className="mt-5 text-white/70 text-lg leading-relaxed max-w-xl">
-            Remove years of built-up dirt, algae, and grime — to restore curb
-            appeal or prepare your home for a fresh coat of paint.
+            Interior and exterior window cleaning — streak-free results on
+            every pane, sills and frames included.
           </p>
-          <div className="mt-8">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 bg-white text-navy font-semibold px-7 py-3.5 rounded-sm hover:bg-cream transition-colors text-sm"
-            >
-              Request a Free Estimate
-              <ArrowRight size={14} />
-            </Link>
-          </div>
         </div>
       </section>
 
@@ -146,28 +126,27 @@ export default function ExteriorHouseCleaningPage() {
                 What to Expect
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl text-navy mb-6 leading-tight">
-                A Cleaner Exterior, Properly Done
+                Clean Windows, Inside and Out
               </h2>
               <div className="space-y-4 text-slate-600 text-base leading-relaxed">
                 <p>
-                  Exterior surfaces accumulate dirt, algae, mildew, and
-                  oxidation over time — especially in New England, where damp
-                  springs and humid summers encourage organic growth. That
-                  buildup affects both the appearance of your home and the
-                  performance of any paint or finish applied over it.
+                  Windows are one of those things that are easy to let slide
+                  until you notice them — and once you do, it&apos;s hard to unsee.
+                  Pollen, hard water stains, dust, and general environmental
+                  buildup make glass look dull and reduce the amount of light
+                  coming into the house.
                 </p>
                 <p>
-                  TJC Painting &amp; Finishing provides exterior house cleaning as
-                  a standalone service and as part of any exterior painting
-                  project. We use the method appropriate for each surface — high
-                  pressure where it&apos;s warranted, low-pressure soft washing where
-                  it isn&apos;t — and we use cleaning solutions that treat algae and
-                  mildew at the source rather than just rinsing them temporarily.
+                  TJC Painting &amp; Finishing provides professional window
+                  cleaning as a standalone service and as a natural complement
+                  to any exterior painting or washing project. We clean both
+                  sides of every window, wipe down sills and frames, and handle
+                  screens in the same visit.
                 </p>
                 <p>
-                  Whether your goal is a cleaner-looking home today or proper
-                  prep work before a repaint, we approach it the same way: take
-                  the time, use the right process, and do it correctly.
+                  Whether you&apos;re getting ready to list a home, want clean windows
+                  heading into fall, or are finishing up an exterior painting
+                  project, we can help.
                 </p>
               </div>
             </div>
@@ -209,7 +188,7 @@ export default function ExteriorHouseCleaningPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Our Approach"
-            heading="Why Proper Cleaning Matters"
+            heading="What We Do Differently"
             align="center"
             headingAs="h2"
           />
@@ -231,7 +210,7 @@ export default function ExteriorHouseCleaningPage() {
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Common Questions"
-            heading="Exterior House Cleaning FAQ"
+            heading="Window Cleaning FAQ"
             align="center"
             headingAs="h2"
           />
@@ -279,8 +258,8 @@ export default function ExteriorHouseCleaningPage() {
       </section>
 
       <CTABanner
-        heading="Ready for a Cleaner Exterior?"
-        subheading="Request a free estimate — we'll assess your home and recommend the right cleaning approach."
+        heading="Ready for Cleaner Windows?"
+        subheading="Request a free estimate — we'll assess your home and let you know what's involved."
       />
     </>
   );

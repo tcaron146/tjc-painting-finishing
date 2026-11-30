@@ -35,8 +35,8 @@ export default function ServicesGrid() {
         {/* Header */}
         <SectionHeader
           eyebrow="What We Do"
-          heading="Painting & Finishing for North Shore Homes"
-          subheading="Our work centers on residential painting and detailed finish work — the craft that determines how well a finished room or exterior looks and lasts."
+          heading="Painting & Finishing for Massachusetts Homes"
+          subheading="Painting and finish work are what we focus on. Everything else follows from getting those right."
           align="center"
           headingAs="h2"
         />

@@ -68,10 +68,10 @@ export const PRIMARY_SERVICES = [
   },
   {
     id: "deck-staining",
-    name: "Deck Staining & Refinishing",
+    name: "Deck & Fence Staining",
     slug: "deck-staining",
     shortDescription:
-      "Restore and protect your deck or fence with penetrating stains and quality finishes built for outdoor exposure.",
+      "Restore and protect your deck, fence, or pergola with penetrating stains and quality finishes built for outdoor exposure.",
     href: "/services/deck-staining",
     icon: "layers",
     heroImage: "/exterior%20stain.jpg",
@@ -119,12 +119,12 @@ export const SECONDARY_SERVICES = [
     heroImageAlt: null,
   },
   {
-    id: "exterior-house-cleaning",
-    name: "Exterior House Cleaning",
-    slug: "exterior-house-cleaning",
+    id: "window-cleaning",
+    name: "Window Cleaning",
+    slug: "window-cleaning",
     shortDescription:
-      "Professional exterior cleaning to prepare your home for painting or restore its curb appeal.",
-    href: "/services/exterior-house-cleaning",
+      "Professional interior and exterior window cleaning for a streak-free finish on every pane.",
+    href: "/services/window-cleaning",
     icon: "sparkles",
     heroImage: null,
     heroImageAlt: null,

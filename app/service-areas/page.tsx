@@ -50,16 +50,11 @@ export default function ServiceAreasPage() {
                   <Link
                     key={loc.slug}
                     href={`/service-areas/${loc.slug}`}
-                    className="group flex items-center justify-between bg-cream hover:bg-cream-dark border border-transparent hover:border-powder rounded-sm px-5 py-4 transition-all"
+                    className="group flex items-center justify-between bg-cream hover:bg-cream-dark border border-transparent hover:border-powder rounded-sm px-4 py-3 transition-all"
                   >
-                    <div>
-                      <p className="font-sans font-semibold text-navy text-sm group-hover:text-navy-light transition-colors">
-                        {loc.name}, MA
-                      </p>
-                      <p className="text-xs text-slate-500 mt-0.5 leading-snug line-clamp-1">
-                        {loc.description}
-                      </p>
-                    </div>
+                    <p className="font-sans font-semibold text-navy text-sm group-hover:text-navy-light transition-colors">
+                      {loc.name}, MA
+                    </p>
                     <ArrowRight size={14} className="text-slate-400 group-hover:text-navy shrink-0 ml-3 transition-colors" />
                   </Link>
                 ))}
@@ -79,16 +74,11 @@ export default function ServiceAreasPage() {
                   <Link
                     key={loc.slug}
                     href={`/service-areas/${loc.slug}`}
-                    className="group flex items-center justify-between bg-cream hover:bg-cream-dark border border-transparent hover:border-powder rounded-sm px-5 py-4 transition-all"
+                    className="group flex items-center justify-between bg-cream hover:bg-cream-dark border border-transparent hover:border-powder rounded-sm px-4 py-3 transition-all"
                   >
-                    <div>
-                      <p className="font-sans font-semibold text-navy text-sm group-hover:text-navy-light transition-colors">
-                        {loc.name}, MA
-                      </p>
-                      <p className="text-xs text-slate-500 mt-0.5 leading-snug line-clamp-1">
-                        {loc.description}
-                      </p>
-                    </div>
+                    <p className="font-sans font-semibold text-navy text-sm group-hover:text-navy-light transition-colors">
+                      {loc.name}, MA
+                    </p>
                     <ArrowRight size={14} className="text-slate-400 group-hover:text-navy shrink-0 ml-3 transition-colors" />
                   </Link>
                 ))}

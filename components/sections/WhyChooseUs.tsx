@@ -10,28 +10,28 @@ import SectionHeader from "@/components/ui/SectionHeader";
 const reasons = [
   {
     icon: Paintbrush,
-    title: "Quality Workmanship",
-    body: "Every project starts with thorough preparation — the work you don't see is what makes the visible results last. We sand, patch, prime, and protect surfaces before a brush ever touches them.",
+    title: "Prep work first, always",
+    body: "The stuff you don't see — sanding, patching, priming, protecting surfaces — is what makes the finish hold up. We don't skip it.",
   },
   {
     icon: CheckCircle,
-    title: "Attention to Detail",
-    body: "Crisp lines, even coverage, clean edges. We take the time to mask carefully, work methodically, and leave your home looking exactly the way a professional finish should.",
+    title: "We cut clean lines",
+    body: "Masking tape and patience. Edges are where paint jobs look good or fall apart, and we take our time getting them right.",
   },
   {
     icon: MessageSquare,
-    title: "Reliable Communication",
-    body: "You'll know when we're arriving, what we're working on, and when we're done. We keep the job site clean and answer questions promptly throughout the project.",
+    title: "No guessing on your end",
+    body: "You'll know when we're showing up, what we're doing that day, and when we're wrapping up. We keep the site clean and get back to you when you have questions.",
   },
   {
     icon: ClipboardList,
-    title: "Professional Results",
-    body: "We use premium paints and exterior coatings designed to hold up against New England's demanding climate — freeze-thaw cycles, humidity, and UV exposure included.",
+    title: "Products built for New England",
+    body: "We use exterior coatings that are rated for freeze-thaw cycles and humidity — not whatever's cheapest. It makes a real difference in how long the work holds up.",
   },
   {
     icon: User,
-    title: "Personalized Service",
-    body: "As a locally owned company, we have a direct stake in the quality of every job. You'll work with us — not a rotating crew of subcontractors — from estimate to completion.",
+    title: "You deal with us directly",
+    body: "No subcontractors, no crews you've never met. From the estimate to the final walkthrough, it's the same people.",
   },
 ];
 
@@ -46,9 +46,9 @@ export default function WhyChooseUs() {
           {/* Left: header + intro */}
           <div>
             <SectionHeader
-              eyebrow="Why TJC Painting & Finishing"
-              heading="The Difference a Careful Contractor Makes"
-              subheading="A painting project is a significant investment in your home. Here's how we approach the work to protect that investment."
+              eyebrow="How We Work"
+              heading="What you can expect from us"
+              subheading="No surprises, no upselling. Just straight work done the right way."
               align="left"
               headingAs="h2"
             />

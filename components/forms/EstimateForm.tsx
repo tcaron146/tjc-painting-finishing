@@ -7,10 +7,15 @@ import { SERVICES } from "@/lib/constants";
 
 type FormState = "idle" | "loading" | "success" | "error";
 
+const MAX_FILE_BYTES = 20 * 1024 * 1024; // 20 MB per file
+const MAX_TOTAL_BYTES = 40 * 1024 * 1024; // 40 MB total
+
 export default function EstimateForm() {
   const [state, setState] = useState<FormState>("idle");
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [selectedFileNames, setSelectedFileNames] = useState<string[]>([]);
+  const [fileError, setFileError] = useState("");
 
   function validate(data: FormData): Record<string, string> {
     const e: Record<string, string> = {};
@@ -24,13 +29,37 @@ export default function EstimateForm() {
     return e;
   }
 
+  function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const files = Array.from(e.target.files ?? []);
+    setFileError("");
+    setSelectedFileNames([]);
+
+    if (files.length === 0) return;
+
+    const oversized = files.find((f) => f.size > MAX_FILE_BYTES);
+    if (oversized) {
+      setFileError(`${oversized.name} exceeds the 20 MB per-file limit.`);
+      e.target.value = "";
+      return;
+    }
+
+    const total = files.reduce((sum, f) => sum + f.size, 0);
+    if (total > MAX_TOTAL_BYTES) {
+      setFileError("Total file size must be under 40 MB.");
+      e.target.value = "";
+      return;
+    }
+
+    setSelectedFileNames(files.map((f) => f.name));
+  }
+
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
     // ── Honeypot check ──
     const form = e.currentTarget;
     const honeypot = (form.elements.namedItem("website") as HTMLInputElement)?.value;
-    if (honeypot) return; // Bot detected
+    if (honeypot) return;
 
     const data = new FormData(form);
     const validationErrors = validate(data);
@@ -38,25 +67,18 @@ export default function EstimateForm() {
       setErrors(validationErrors);
       return;
     }
+    if (fileError) return;
+
     setErrors({});
     setState("loading");
 
-    const result = await submitEstimate({
-      name: data.get("name") as string,
-      email: data.get("email") as string,
-      phone: data.get("phone") as string,
-      town: data.get("town") as string,
-      address: (data.get("address") as string) || undefined,
-      service: data.get("service") as string,
-      description: (data.get("description") as string) || "",
-      contactMethod:
-        (data.get("contactMethod") as "phone" | "email") || "email",
-    });
+    const result = await submitEstimate(data);
 
     if (result.success) {
       setState("success");
       setMessage(result.message);
       form.reset();
+      setSelectedFileNames([]);
     } else {
       setState("error");
       setMessage(result.error);
@@ -222,6 +244,31 @@ export default function EstimateForm() {
         />
       </div>
 
+      {/* ── Photos / Videos ── */}
+      <div>
+        <label htmlFor="files" className="block text-sm font-semibold text-navy mb-1.5">
+          Photos / Videos{" "}
+          <span className="text-xs font-normal text-slate-400">(optional — 20 MB per file, 40 MB total)</span>
+        </label>
+        <input
+          id="files"
+          name="files"
+          type="file"
+          multiple
+          accept=".jpg,.jpeg,.png,.heic,.heif,.webp,.mp4,.mov,image/*,video/*"
+          onChange={handleFileChange}
+          className="w-full text-sm text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-sm file:border-0 file:text-sm file:font-semibold file:bg-cream file:text-navy hover:file:bg-cream-dark cursor-pointer"
+        />
+        {fileError && <p className="mt-1 text-xs text-red-600">{fileError}</p>}
+        {selectedFileNames.length > 0 && (
+          <ul className="mt-2 space-y-0.5">
+            {selectedFileNames.map((name, i) => (
+              <li key={i} className="text-xs text-slate-500 truncate">{name}</li>
+            ))}
+          </ul>
+        )}
+      </div>
+
       {/* ── Preferred contact method ── */}
       <fieldset>
         <legend className="block text-sm font-semibold text-navy mb-3">
@@ -243,15 +290,6 @@ export default function EstimateForm() {
         </div>
       </fieldset>
 
-      {/* ── Photo note ── */}
-      <p className="text-xs text-slate-400 leading-relaxed">
-        Have photos of your project? You can send them to{" "}
-        <a href="mailto:info@tjcpainting.com" className="text-navy hover:underline">
-          info@tjcpainting.com
-        </a>{" "}
-        after submitting this form.
-      </p>
-
       {/* ── Submit ── */}
       <div>
         <button
@@ -268,9 +306,7 @@ export default function EstimateForm() {
             "Submit Estimate Request"
           )}
         </button>
-        <p className="mt-3 text-xs text-slate-400">
-          We respond within one business day.
-        </p>
+        <p className="mt-3 text-xs text-slate-400">We respond within one business day.</p>
       </div>
     </form>
   );

@@ -11,58 +11,108 @@ export const metadata: Metadata = buildMetadata({
   path: "/gallery",
 });
 
-const projects = [
+type ImageItem = {
+  type: "image";
+  id: number;
+  title: string;
+  service: string;
+  description: string;
+  src: string;
+  alt: string;
+  objectPosition?: string;
+};
+
+type VideoItem = {
+  type: "video";
+  id: number;
+  title: string;
+  service: string;
+  description: string;
+  src: string;
+};
+
+type GalleryItem = ImageItem | VideoItem;
+
+const items: GalleryItem[] = [
   {
+    type: "image",
     id: 1,
-    title: "Exterior Painting & Finish Work",
+    title: "Full Exterior Repaint",
     service: "Exterior Painting",
-    description: "Full exterior repaint with clean trim lines and finished details throughout. Preparation included scraping, priming, and caulking all penetrations.",
-    imageUrl: "/full%20house%20repaint.jpg",
-    imageAlt: "Completed exterior painting project — clean, even finish with crisp trim work throughout",
+    description:
+      "Full exterior repaint with clean trim lines and finished details throughout. Preparation included scraping, priming, and caulking all penetrations.",
+    src: "/full%20house%20repaint.jpg",
+    alt: "Completed exterior painting project — clean, even finish with crisp trim work throughout",
   },
   {
+    type: "image",
     id: 2,
     title: "Interior Painting — Bedroom",
     service: "Interior Painting",
-    description: "Smooth wall finish, painted trim, and careful color work throughout. Two full coats with clean cut lines on all trim and ceiling.",
-    imageUrl: "/bedroom%20repaint.jpg",
-    imageAlt: "Freshly painted bedroom interior with smooth wall finish and clean white trim",
+    description:
+      "Smooth wall finish with painted trim and ceiling work throughout. Two full coats with clean cut lines on all woodwork.",
+    src: "/bedroom%20repaint.jpg",
+    alt: "Freshly painted bedroom with smooth wall finish, painted trim, and clean ceiling work",
+    objectPosition: "top",
   },
   {
+    type: "image",
     id: 3,
-    title: "Interior Painting — Kitchen",
-    service: "Interior Painting",
-    description: "Full kitchen interior refresh with walls, trim, and cabinet-adjacent surfaces painted to a clean, durable finish.",
-    imageUrl: "/kitchen%20repaint.jpg",
-    imageAlt: "Freshly painted kitchen interior with clean wall finish and white trim",
-  },
-  {
-    id: 4,
     title: "Trim & Gable Detail Work",
     service: "Trim & Finish Work",
-    description: "Detailed exterior gable trim painting with clean lines and durable finish coats on all exposed woodwork.",
-    imageUrl: "/exterior%20gable%20repaint.jpg",
-    imageAlt: "Detailed trim and gable exterior painting — clean finish with precise cut lines",
+    description:
+      "Detailed exterior gable trim painting with clean lines and durable finish coats on all exposed woodwork.",
+    src: "/exterior%20gable%20repaint.jpg",
+    alt: "Detailed trim and gable exterior painting — clean finish with precise cut lines",
   },
   {
+    type: "image",
+    id: 4,
+    title: "Exterior Staining",
+    service: "Deck & Fence Staining",
+    description:
+      "Exterior wood surfaces stained and sealed for lasting color and weather protection.",
+    src: "/exterior%20stain%202.jpg",
+    alt: "Exterior wood surfaces after professional stain application",
+  },
+  {
+    type: "image",
     id: 5,
-    title: "Exterior Staining & Wood Finish",
-    service: "Deck Staining",
-    description: "Exterior wood surfaces stained and sealed for lasting color and weather protection. Clean, even application throughout.",
-    imageUrl: "/exterior%20stain.jpg",
-    imageAlt: "Exterior wood surfaces after professional stain application and sealing",
+    title: "Exterior Staining — Detail",
+    service: "Deck & Fence Staining",
+    description:
+      "Close detail of stain work on exterior wood — even coverage with clean edges at all transitions.",
+    src: "/exteriorstain3.jpg",
+    alt: "Detail view of exterior stain application on wood surfaces",
   },
   {
+    type: "image",
     id: 6,
-    title: "Interior Painting — Accent Space",
-    service: "Interior Painting",
-    description: "Interior accent and bar area painted with careful color selection, clean trim work, and smooth finish coats.",
-    imageUrl: "/bar%20repaint.jpg",
-    imageAlt: "Interior accent space with freshly painted walls and clean trim finish",
+    title: "Deck Restoration",
+    service: "Deck & Fence Staining",
+    description:
+      "Deck cleaned, sanded, and stained. Before and after shows what proper prep and the right product can do.",
+    src: "/deck%20before%20and%20after.jpg",
+    alt: "Deck before and after professional staining — restored wood finish",
+  },
+  {
+    // MOV files play in Safari natively. For Chrome/Firefox, convert to MP4.
+    type: "video",
+    id: 7,
+    title: "Project Walkthrough",
+    service: "Exterior Painting",
+    description: "Video walkthrough of a completed exterior painting project.",
+    src: "/IMG_2903.MOV",
+  },
+  {
+    type: "video",
+    id: 8,
+    title: "Project Walkthrough",
+    service: "Exterior Painting",
+    description: "Video walkthrough of a completed exterior project.",
+    src: "/IMG_2906.MOV",
   },
 ];
-
-const categories = ["All", "Exterior Painting", "Interior Painting", "Trim & Finish Work", "Deck Staining"];
 
 export default function GalleryPage() {
   return (
@@ -81,56 +131,49 @@ export default function GalleryPage() {
         </div>
       </section>
 
-      {/* ── Filter categories ── */}
-      <section className="bg-cream border-b border-cream-dark">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
-          <div className="flex flex-wrap gap-2" role="list" aria-label="Project categories">
-            {categories.map((cat, i) => (
-              <span
-                key={cat}
-                role="listitem"
-                className={`px-4 py-1.5 text-xs font-semibold rounded-sm transition-colors ${
-                  i === 0
-                    ? "bg-navy text-white"
-                    : "bg-white text-slate-600 border border-slate-200"
-                }`}
-              >
-                {cat}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Projects ── */}
+      {/* ── Grid ── */}
       <section className="bg-white py-14 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {projects.map((project) => (
+            {items.map((item) => (
               <article
-                key={project.id}
+                key={item.id}
                 className="group bg-white border border-slate-100 rounded-sm overflow-hidden hover:shadow-lg transition-shadow"
               >
-                <div className="relative h-56 overflow-hidden bg-slate-100">
-                  <Image
-                    src={project.imageUrl}
-                    alt={project.imageAlt}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  />
+                <div className="relative overflow-hidden bg-slate-100" style={{ aspectRatio: "9/16" }}>
+                  {item.type === "image" ? (
+                    <Image
+                      src={item.src}
+                      alt={item.alt}
+                      fill
+                      className={`object-contain transition-transform duration-500 group-hover:scale-105 ${
+                        item.objectPosition ? `object-${item.objectPosition}` : ""
+                      }`}
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    />
+                  ) : (
+                    // MOV: plays in Safari. Convert to MP4 for Chrome/Firefox support.
+                    <video
+                      src={item.src}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      className="absolute inset-0 w-full h-full object-contain"
+                    />
+                  )}
                   <div className="absolute top-3 left-3">
                     <span className="bg-navy/90 text-white text-xs font-semibold px-2.5 py-1 rounded-sm">
-                      {project.service}
+                      {item.service}
                     </span>
                   </div>
                 </div>
                 <div className="p-6">
                   <h2 className="font-serif text-lg text-navy mb-2 leading-snug">
-                    {project.title}
+                    {item.title}
                   </h2>
                   <p className="text-slate-600 text-sm leading-relaxed">
-                    {project.description}
+                    {item.description}
                   </p>
                 </div>
               </article>
@@ -141,7 +184,7 @@ export default function GalleryPage() {
 
       <CTABanner
         heading="Like What You See?"
-        subheading="Request a free estimate for your project. We'll visit your property, discuss your goals, and provide a written quote."
+        subheading="Get in touch for a free estimate and we'll come take a look at your project."
       />
     </>
   );

@@ -10,8 +10,8 @@ interface CTABannerProps {
 }
 
 export default function CTABanner({
-  heading = "Ready to Transform Your Home?",
-  subheading = "Get in touch for a free, no-obligation estimate. We respond within one business day.",
+  heading = "Have a project in mind?",
+  subheading = "Get in touch for a free estimate. We'll come out, take a look, and give you a straight answer.",
   primaryLabel = "Request a Free Estimate",
   primaryHref = "/contact",
 }: CTABannerProps) {
@@ -21,11 +21,6 @@ export default function CTABanner({
       aria-label="Request an estimate"
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        {/* Eyebrow */}
-        <p className="font-sans text-xs font-semibold uppercase tracking-widest text-powder mb-5">
-          Get Started Today
-        </p>
-
         {/* Heading */}
         <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-white leading-tight mb-5">
           {heading}
@@ -57,7 +52,7 @@ export default function CTABanner({
 
         {/* Fine print */}
         <p className="mt-8 text-xs text-white/40">
-          Serving the North Shore &amp; Merrimack Valley, MA &middot; Licensed &amp; Insured
+          Serving Massachusetts &middot; Licensed &amp; Insured
         </p>
       </div>
     </section>

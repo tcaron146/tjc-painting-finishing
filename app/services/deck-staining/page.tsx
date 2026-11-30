@@ -9,18 +9,18 @@ import { serviceSchema, breadcrumbSchema, faqSchema } from "@/lib/structured-dat
 import { SERVICES } from "@/lib/constants";
 
 export const metadata: Metadata = buildServiceMetadata(
-  "Deck Staining & Sealing",
+  "Deck & Fence Staining",
   "deck-staining",
-  "Professional deck staining, sealing, and restoration for homeowners across the North Shore and Merrimack Valley, MA. Protect your deck from New England weather with the right products and proper application."
+  "Professional deck and fence staining for homeowners across the North Shore and Merrimack Valley, MA. Protect outdoor wood from New England weather with the right products and proper application."
 );
 
 const included = [
-  "Thorough deck cleaning to remove dirt, algae, and old finish",
+  "Thorough cleaning to remove dirt, algae, and old finish",
   "Light sanding to open the wood grain and smooth rough areas",
   "Inspection for loose boards, protruding fasteners, and rot",
   "Stain application in your chosen opacity — solid, semi-transparent, or transparent",
   "Sealer application where appropriate",
-  "Clean finish on railings, balusters, and stairs",
+  "Even coverage on all surfaces: decking, railings, balusters, stairs, and fence pickets",
 ];
 
 const faqs = [
@@ -45,6 +45,11 @@ const faqs = [
       "We handle the cleaning and preparation. If you have planters, furniture, or other items on the deck, please move them off beforehand. We'll handle the rest.",
   },
   {
+    question: "Do you stain fences as well as decks?",
+    answer:
+      "Yes. We handle wood fences using the same process — cleaning, light sanding where needed, and stain application. If you have both a deck and a fence to do, we can take care of them in the same visit.",
+  },
+  {
     question: "How long should I stay off the deck after staining?",
     answer:
       "Most stains are dry to the touch within a few hours but benefit from 24 to 48 hours before heavy foot traffic. We'll give you specific guidance based on the product we use and weather conditions at the time.",
@@ -61,8 +66,8 @@ export default function DeckStainingPage() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
             serviceSchema(
-              "Deck Staining & Sealing",
-              "Professional deck staining, cleaning, and sealing for homes across the North Shore and Merrimack Valley of Massachusetts.",
+              "Deck & Fence Staining",
+              "Professional deck and fence staining for homes across the North Shore and Merrimack Valley of Massachusetts.",
               "/services/deck-staining"
             )
           ),
@@ -75,7 +80,7 @@ export default function DeckStainingPage() {
             breadcrumbSchema([
               { name: "Home", url: "/" },
               { name: "Services", url: "/services/deck-staining" },
-              { name: "Deck Staining & Sealing", url: "/services/deck-staining" },
+              { name: "Deck & Fence Staining", url: "/services/deck-staining" },
             ])
           ),
         }}
@@ -108,7 +113,7 @@ export default function DeckStainingPage() {
             Residential Services
           </p>
           <h1 className="font-serif text-4xl sm:text-5xl text-white leading-tight max-w-2xl">
-            Deck Staining & Sealing for North Shore Homeowners
+            Deck &amp; Fence Staining for North Shore Homeowners
           </h1>
         </div>
       </section>
@@ -119,27 +124,25 @@ export default function DeckStainingPage() {
           <div className="lg:grid lg:grid-cols-2 lg:gap-16">
             <div>
               <h2 className="font-serif text-3xl sm:text-4xl text-navy mb-6 leading-tight">
-                Protect Your Deck Before the Next Winter
+                Protect Your Outdoor Wood Before the Next Winter
               </h2>
               <div className="space-y-4 text-slate-600 text-base leading-relaxed">
                 <p>
-                  A wood deck that isn't protected absorbs moisture, expands and
-                  contracts through freeze-thaw cycles, and eventually begins to
-                  gray, crack, and splinter. The good news is that a properly
-                  cleaned and stained deck can last many seasons longer with the
-                  right care.
+                  Unprotected wood absorbs moisture, expands and contracts
+                  through freeze-thaw cycles, and eventually begins to gray,
+                  crack, and splinter. A properly cleaned and stained deck or
+                  fence lasts many seasons longer with the right care.
                 </p>
                 <p>
-                  TJC Painting &amp; Finishing provides deck staining and sealing
-                  services designed for the demands of New England&apos;s climate. We start by
-                  cleaning the wood thoroughly — removing old finish, algae,
-                  and dirt — before applying the right product for the job.
+                  TJC Painting &amp; Finishing handles deck and fence staining
+                  with the same approach: clean the wood thoroughly first —
+                  removing old finish, algae, and dirt — then apply the right
+                  product for the condition and species of wood.
                 </p>
                 <p>
-                  Whether you have a new pressure-treated deck that needs its
-                  first treatment or a weathered deck that needs to be brought
-                  back to life, we can help. We also work on wood fences and
-                  pergolas using the same careful approach.
+                  Whether you have a new deck that needs its first treatment, a
+                  weathered fence that needs to be brought back to life, or
+                  both, we can handle them together in a single visit.
                 </p>
               </div>
             </div>
@@ -176,7 +179,7 @@ export default function DeckStainingPage() {
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Common Questions"
-            heading="Deck Staining FAQ"
+            heading="Deck & Fence Staining FAQ"
             align="center"
             headingAs="h2"
           />
@@ -206,7 +209,7 @@ export default function DeckStainingPage() {
         </div>
       </section>
 
-      <CTABanner heading="Ready to Restore Your Deck?" subheading="Contact us for a free estimate. We'll assess your deck's condition and recommend the right approach." />
+      <CTABanner heading="Ready to Restore Your Deck or Fence?" subheading="Contact us for a free estimate. We'll assess the condition of your wood and recommend the right approach." />
     </>
   );
 }
