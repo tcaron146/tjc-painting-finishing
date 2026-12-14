@@ -130,7 +130,6 @@ export default function Header() {
               {[
                 { name: "Our Work", href: "/gallery" },
                 { name: "About", href: "/about" },
-                { name: "Service Areas", href: "/service-areas" },
               ].map((link) => (
                 <Link
                   key={link.href}
@@ -246,7 +245,6 @@ export default function Header() {
             {/* Other nav links */}
             {[
               { name: "Our Work", href: "/gallery" },
-              { name: "Service Areas", href: "/service-areas" },
               { name: "About", href: "/about" },
             ].map((link) => (
               <Link

@@ -105,7 +105,6 @@ export default function Footer() {
               {[
                 { name: "About Us", href: "/about" },
                 { name: "Our Work", href: "/gallery" },
-                { name: "Service Areas", href: "/service-areas" },
                 { name: "Request Estimate", href: "/contact" },
               ].map((link) => (
                 <li key={link.href}>
@@ -133,14 +132,6 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link
-                  href="/service-areas"
-                  className="text-sm text-powder hover:text-white transition-colors"
-                >
-                  View all areas →
-                </Link>
-              </li>
             </ul>
           </div>
 

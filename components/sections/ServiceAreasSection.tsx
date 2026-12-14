@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MapPin, ArrowRight } from "lucide-react";
+import { MapPin } from "lucide-react";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { LOCATIONS } from "@/lib/constants";
 
@@ -11,7 +11,7 @@ export default function ServiceAreasSection() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-14">
+        <div className="mb-14">
           <SectionHeader
             eyebrow="Where We Work"
             heading="Serving the North Shore & Merrimack Valley"
@@ -20,13 +20,6 @@ export default function ServiceAreasSection() {
             light
             headingAs="h2"
           />
-          <Link
-            href="/service-areas"
-            className="shrink-0 inline-flex items-center gap-2 text-sm font-semibold text-powder hover:text-white transition-colors"
-            aria-label="View all service area pages"
-          >
-            All service areas <ArrowRight size={14} />
-          </Link>
         </div>
 
         {/* Two-region layout */}
