@@ -37,23 +37,12 @@ const items: GalleryItem[] = [
   {
     type: "image",
     id: 1,
-    title: "Full Exterior Repaint",
-    service: "Exterior Painting",
-    description:
-      "Full exterior repaint with clean trim lines and finished details throughout. Preparation included scraping, priming, and caulking all penetrations.",
-    src: "/full%20house%20repaint.jpg",
-    alt: "Completed exterior painting project — clean, even finish with crisp trim work throughout",
-  },
-  {
-    type: "image",
-    id: 2,
-    title: "Interior Painting — Bedroom",
+    title: "Full Interior Repaint",
     service: "Interior Painting",
     description:
-      "Smooth wall finish with painted trim and ceiling work throughout. Two full coats with clean cut lines on all woodwork.",
-    src: "/bedroom%20repaint.jpg",
-    alt: "Freshly painted bedroom with smooth wall finish, painted trim, and clean ceiling work",
-    objectPosition: "top",
+      "Full interior repaint with clean trim lines and finished details throughout. Preparation included scraping, priming, and caulking all penetrations.",
+    src: "/full%20house%20repaint.jpg",
+    alt: "Completed interior painting project — clean, even finish with crisp trim work throughout",
   },
   {
     type: "image",
@@ -130,23 +119,6 @@ const items: GalleryItem[] = [
     description: "Room after interior painting — smooth finish with clean cut lines on trim and ceiling.",
     src: "/roomafter2.HEIC",
     alt: "Interior room after painting — smooth walls and clean trim work",
-  },
-  {
-    // MOV files play in Safari natively. For Chrome/Firefox, convert to MP4.
-    type: "video",
-    id: 11,
-    title: "Project Walkthrough",
-    service: "Interior Painting",
-    description: "Video walkthrough of a completed interior painting project.",
-    src: "/IMG_2903.MOV",
-  },
-  {
-    type: "video",
-    id: 12,
-    title: "Project Walkthrough",
-    service: "Interior Painting",
-    description: "Video walkthrough of a completed interior project.",
-    src: "/IMG_2906.MOV",
   },
 ];
 
