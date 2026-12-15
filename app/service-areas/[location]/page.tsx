@@ -273,21 +273,17 @@ export default async function LocationPage({ params }: PageProps) {
           />
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {SERVICES.map((s) => (
-              <Link
+              <div
                 key={s.id}
-                href={s.href}
-                className="bg-white rounded-sm p-6 border border-slate-100 hover:border-powder hover:shadow-md transition-all group"
+                className="bg-white rounded-sm p-6 border border-slate-100"
               >
-                <p className="font-sans font-semibold text-navy mb-2 group-hover:text-navy-light transition-colors">
+                <p className="font-sans font-semibold text-navy mb-2">
                   {s.name}
                 </p>
-                <p className="text-xs text-slate-500 leading-relaxed mb-3">
+                <p className="text-xs text-slate-500 leading-relaxed">
                   {s.shortDescription}
                 </p>
-                <span className="inline-flex items-center gap-1 text-xs font-semibold text-navy group-hover:gap-2 transition-all">
-                  Learn more <ArrowRight size={12} />
-                </span>
-              </Link>
+              </div>
             ))}
           </div>
         </div>

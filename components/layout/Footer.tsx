@@ -71,7 +71,7 @@ export default function Footer() {
               {PRIMARY_SERVICES.map((service) => (
                 <li key={service.id}>
                   <Link
-                    href={service.href}
+                    href="/services"
                     className="text-sm text-white/80 hover:text-white transition-colors"
                   >
                     {service.name}
@@ -86,7 +86,7 @@ export default function Footer() {
               {SECONDARY_SERVICES.map((service) => (
                 <li key={service.id}>
                   <Link
-                    href={service.href}
+                    href="/services"
                     className="text-sm text-white/60 hover:text-white transition-colors"
                   >
                     {service.name}

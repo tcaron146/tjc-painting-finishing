@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   PaintbrushVertical,
   Home,
@@ -8,7 +7,6 @@ import {
   Cloud,
   CloudRain,
   Sparkles,
-  ArrowRight,
 } from "lucide-react";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { PRIMARY_SERVICES, SECONDARY_SERVICES } from "@/lib/constants";
@@ -49,31 +47,26 @@ export default function ServicesGrid() {
           {PRIMARY_SERVICES.map((service) => {
             const Icon = iconMap[service.icon] ?? Home;
             return (
-              <Link
+              <div
                 key={service.id}
-                href={service.href}
-                className="group flex gap-6 p-7 border border-slate-100 rounded-sm bg-white hover:border-powder hover:shadow-lg transition-all duration-300"
-                aria-label={`Learn more about ${service.name}`}
+                className="flex gap-6 p-7 border border-slate-100 rounded-sm bg-white"
               >
                 {/* Icon */}
                 <div className="shrink-0 mt-0.5">
-                  <div className="flex items-center justify-center w-12 h-12 rounded-sm bg-cream group-hover:bg-powder/20 transition-colors">
-                    <Icon size={22} className="text-navy group-hover:text-navy-light transition-colors" />
+                  <div className="flex items-center justify-center w-12 h-12 rounded-sm bg-cream">
+                    <Icon size={22} className="text-navy" />
                   </div>
                 </div>
 
                 <div className="flex-1 min-w-0">
-                  <h3 className="font-serif text-xl text-navy mb-2.5 group-hover:text-navy-light transition-colors leading-snug">
+                  <h3 className="font-serif text-xl text-navy mb-2.5 leading-snug">
                     {service.name}
                   </h3>
-                  <p className="text-slate-600 text-sm leading-relaxed mb-4">
+                  <p className="text-slate-600 text-sm leading-relaxed">
                     {service.shortDescription}
                   </p>
-                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy group-hover:gap-3 transition-all">
-                    Learn more <ArrowRight size={14} />
-                  </span>
                 </div>
-              </Link>
+              </div>
             );
           })}
         </div>
@@ -87,16 +80,15 @@ export default function ServicesGrid() {
             {SECONDARY_SERVICES.map((service) => {
               const Icon = iconMap[service.icon] ?? Home;
               return (
-                <Link
+                <div
                   key={service.id}
-                  href={service.href}
-                  className="group flex items-center gap-3 p-4 bg-cream hover:bg-cream-dark border border-transparent hover:border-powder rounded-sm transition-all"
+                  className="flex items-center gap-3 p-4 bg-cream border border-transparent rounded-sm"
                 >
-                  <Icon size={16} className="text-slate-500 group-hover:text-navy shrink-0 transition-colors" />
-                  <span className="text-sm font-medium text-slate-600 group-hover:text-navy transition-colors leading-tight">
+                  <Icon size={16} className="text-slate-500 shrink-0" />
+                  <span className="text-sm font-medium text-slate-600 leading-tight">
                     {service.name}
                   </span>
-                </Link>
+                </div>
               );
             })}
           </div>

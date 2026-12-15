@@ -13,7 +13,7 @@ export const metadata: Metadata = buildMetadata({
 
 type ImageItem = {
   type: "image";
-  id: number;
+  id: string;
   title: string;
   service: string;
   description: string;
@@ -24,19 +24,29 @@ type ImageItem = {
 
 type VideoItem = {
   type: "video";
-  id: number;
+  id: string;
   title: string;
   service: string;
   description: string;
   src: string;
 };
 
-type GalleryItem = ImageItem | VideoItem;
+type BeforeAfterItem = {
+  type: "beforeAfter";
+  id: string;
+  title: string;
+  service: string;
+  description: string;
+  before: { src: string; alt: string };
+  after: { src: string; alt: string };
+};
+
+type GalleryItem = ImageItem | VideoItem | BeforeAfterItem;
 
 const items: GalleryItem[] = [
   {
     type: "image",
-    id: 1,
+    id: "1",
     title: "Full Interior Repaint",
     service: "Interior Painting",
     description:
@@ -46,7 +56,7 @@ const items: GalleryItem[] = [
   },
   {
     type: "image",
-    id: 3,
+    id: "3",
     title: "Trim & Gable Detail Work",
     service: "Trim & Finish Work",
     description:
@@ -56,7 +66,7 @@ const items: GalleryItem[] = [
   },
   {
     type: "image",
-    id: 4,
+    id: "4",
     title: "Exterior Staining",
     service: "Deck & Fence Staining",
     description:
@@ -66,7 +76,7 @@ const items: GalleryItem[] = [
   },
   {
     type: "image",
-    id: 5,
+    id: "5",
     title: "Exterior Staining — Detail",
     service: "Deck & Fence Staining",
     description:
@@ -76,7 +86,7 @@ const items: GalleryItem[] = [
   },
   {
     type: "image",
-    id: 6,
+    id: "6",
     title: "Deck Restoration",
     service: "Deck & Fence Staining",
     description:
@@ -84,23 +94,46 @@ const items: GalleryItem[] = [
     src: "/deck%20before%20and%20after.jpg",
     alt: "Deck before and after professional staining — restored wood finish",
   },
-  {
+    {
     type: "image",
-    id: 7,
-    title: "Staircase",
-    service: "Interior Painting",
-    description: "Staircase after interior painting and finish work.",
-    src: "/IMG_2856.jpg",
-    alt: "Staircase interior after painting",
-  },
-  {
-    type: "image",
-    id: 10,
+    id: "10",
     title: "Exterior Gable Painting",
     service: "Exterior Painting",
     description: "Gable after exterior painting — clean finish with precise cut lines.",
     src: "/gable%20repaint.jpg",
     alt: "Exterior gable after painting — clean finish with precise cut lines",
+  },
+  {
+    type: "beforeAfter",
+    id: "8",
+    title: "Bedroom Repaint",
+    service: "Interior Painting",
+    description:
+      "Bedroom walls, ceiling, trim, and doors refreshed with clean prep and new finish coats throughout.",
+    before: {
+      src: "/bedbefore.jpg",
+      alt: "Bedroom before interior painting — walls and trim in need of repainting",
+    },
+    after: {
+      src: "/bedafter.jpg",
+      alt: "Bedroom after interior painting — walls and trim with fresh coat",
+    },
+  },
+  {
+    type: "beforeAfter",
+    id: "9",
+    title: "Staircase Repaint",
+    service: "Interior Painting",
+    description:
+      "Staircase walls and trim cleaned up and repainted — crisp lines and an even finish throughout.",
+    before: {
+      src: "/stairbefore.jpg",
+      alt: "Stairs before interior painting — walls and trim in need of repainting",
+    },
+    after: {
+      src: "/stairafter.jpg",
+      alt: "Stairs after interior painting — walls and trim with fresh coat",
+    },
   },
 ];
 
@@ -125,49 +158,106 @@ export default function GalleryPage() {
       <section className="bg-white py-14 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {items.map((item) => (
-              <article
-                key={item.id}
-                className="group bg-white border border-slate-100 rounded-sm overflow-hidden hover:shadow-lg transition-shadow"
-              >
-                <div className="relative overflow-hidden bg-slate-100" style={{ aspectRatio: "9/16" }}>
-                  {item.type === "image" ? (
-                    <Image
-                      src={item.src}
-                      alt={item.alt}
-                      fill
-                      className={`object-contain transition-transform duration-500 group-hover:scale-105 ${
-                        item.objectPosition ? `object-${item.objectPosition}` : ""
-                      }`}
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    />
-                  ) : (
-                    // MOV: plays in Safari. Convert to MP4 for Chrome/Firefox support.
-                    <video
-                      src={item.src}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      className="absolute inset-0 w-full h-full object-contain"
-                    />
-                  )}
-                  <div className="absolute top-3 left-3">
-                    <span className="bg-navy/90 text-white text-xs font-semibold px-2.5 py-1 rounded-sm">
-                      {item.service}
-                    </span>
+            {items.map((item) => {
+              if (item.type === "beforeAfter") {
+                return (
+                  <article
+                    key={item.id}
+                    className="sm:col-span-2 lg:col-span-3 bg-white border border-slate-100 rounded-sm overflow-hidden"
+                  >
+                    <div className="grid grid-cols-2 gap-px bg-slate-100">
+                      {/* Before */}
+                      <div className="relative overflow-hidden bg-slate-100" style={{ aspectRatio: "9/16" }}>
+                        <Image
+                          src={item.before.src}
+                          alt={item.before.alt}
+                          fill
+                          className="object-contain"
+                          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 50vw"
+                        />
+                        <div className="absolute top-3 left-3">
+                          <span className="bg-black/60 text-white text-xs font-semibold px-2.5 py-1 rounded-sm">
+                            Before
+                          </span>
+                        </div>
+                      </div>
+                      {/* After */}
+                      <div className="relative overflow-hidden bg-slate-100" style={{ aspectRatio: "9/16" }}>
+                        <Image
+                          src={item.after.src}
+                          alt={item.after.alt}
+                          fill
+                          className="object-contain"
+                          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 50vw"
+                        />
+                        <div className="absolute top-3 left-3">
+                          <span className="bg-navy/90 text-white text-xs font-semibold px-2.5 py-1 rounded-sm">
+                            After
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="p-6">
+                      <div className="flex items-center gap-3 mb-2">
+                        <span className="bg-navy/90 text-white text-xs font-semibold px-2.5 py-1 rounded-sm">
+                          {item.service}
+                        </span>
+                        <h2 className="font-serif text-lg text-navy leading-snug">
+                          {item.title}
+                        </h2>
+                      </div>
+                      <p className="text-slate-600 text-sm leading-relaxed">
+                        {item.description}
+                      </p>
+                    </div>
+                  </article>
+                );
+              }
+
+              return (
+                <article
+                  key={item.id}
+                  className="group bg-white border border-slate-100 rounded-sm overflow-hidden hover:shadow-lg transition-shadow"
+                >
+                  <div className="relative overflow-hidden bg-slate-100" style={{ aspectRatio: "9/16" }}>
+                    {item.type === "image" ? (
+                      <Image
+                        src={item.src}
+                        alt={item.alt}
+                        fill
+                        className={`object-contain transition-transform duration-500 group-hover:scale-105 ${
+                          item.objectPosition ? `object-${item.objectPosition}` : ""
+                        }`}
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      />
+                    ) : (
+                      // MOV: plays in Safari. Convert to MP4 for Chrome/Firefox support.
+                      <video
+                        src={item.src}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        className="absolute inset-0 w-full h-full object-contain"
+                      />
+                    )}
+                    <div className="absolute top-3 left-3">
+                      <span className="bg-navy/90 text-white text-xs font-semibold px-2.5 py-1 rounded-sm">
+                        {item.service}
+                      </span>
+                    </div>
                   </div>
-                </div>
-                <div className="p-6">
-                  <h2 className="font-serif text-lg text-navy mb-2 leading-snug">
-                    {item.title}
-                  </h2>
-                  <p className="text-slate-600 text-sm leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-              </article>
-            ))}
+                  <div className="p-6">
+                    <h2 className="font-serif text-lg text-navy mb-2 leading-snug">
+                      {item.title}
+                    </h2>
+                    <p className="text-slate-600 text-sm leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>

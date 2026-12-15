@@ -1,25 +1,15 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Phone, ChevronDown } from "lucide-react";
-import { BUSINESS, SECONDARY_SERVICES } from "@/lib/constants";
-
-const PRIMARY_LINKS = [
-  { name: "Interior Painting", href: "/services/interior-painting" },
-  { name: "Exterior Painting", href: "/services/exterior-painting" },
-  { name: "Trim & Finish Work", href: "/services/trim-finish-work" },
-  { name: "Deck & Fence Staining", href: "/services/deck-staining" },
-];
+import { Menu, X, Phone } from "lucide-react";
+import { BUSINESS } from "@/lib/constants";
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
-  const [mobileServicesOpen, setMobileServicesOpen] = useState(true);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
-  const dropdownRef = useRef<HTMLDivElement>(null);
 
   /* ── Scroll shadow ── */
   useEffect(() => {
@@ -31,19 +21,7 @@ export default function Header() {
   /* ── Close menus on route change ── */
   useEffect(() => {
     setMobileOpen(false);
-    setServicesOpen(false);
   }, [pathname]);
-
-  /* ── Close Services dropdown when clicking outside ── */
-  useEffect(() => {
-    function handleClickOutside(e: MouseEvent) {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-        setServicesOpen(false);
-      }
-    }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
 
   /* ── Lock body scroll when mobile menu is open ── */
   useEffect(() => {
@@ -80,49 +58,17 @@ export default function Header() {
             {/* ── Desktop nav ── */}
             <nav className="hidden xl:flex items-center gap-0.5" aria-label="Primary navigation">
 
-              {/* ── Services dropdown ── */}
-              <div className="relative" ref={dropdownRef}>
-                <button
-                  onClick={() => setServicesOpen((v) => !v)}
-                  className={`flex items-center gap-1 px-3 py-2 text-sm font-medium rounded-sm transition-colors cursor-pointer whitespace-nowrap ${
-                    isActive("/services")
-                      ? "text-navy bg-cream"
-                      : "text-slate-600 hover:text-navy hover:bg-cream"
-                  }`}
-                  aria-expanded={servicesOpen}
-                  aria-haspopup="true"
-                >
-                  Services
-                  <ChevronDown
-                    size={13}
-                    className={`transition-transform duration-200 ${servicesOpen ? "rotate-180" : ""}`}
-                  />
-                </button>
-
-                {servicesOpen && (
-                  <div className="absolute top-full left-0 mt-1 w-56 bg-white border border-slate-100 shadow-xl rounded-sm py-1 z-50">
-                    {PRIMARY_LINKS.map((link) => (
-                      <Link
-                        key={link.href}
-                        href={link.href}
-                        className="block px-4 py-2.5 text-sm text-slate-700 hover:bg-cream hover:text-navy transition-colors"
-                      >
-                        {link.name}
-                      </Link>
-                    ))}
-                    <div className="my-1 border-t border-slate-100" />
-                    {SECONDARY_SERVICES.map((service) => (
-                      <Link
-                        key={service.id}
-                        href={service.href}
-                        className="block px-4 py-2.5 text-sm text-slate-700 hover:bg-cream hover:text-navy transition-colors"
-                      >
-                        {service.name}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
+              {/* ── Services link ── */}
+              <Link
+                href="/services"
+                className={`px-3 py-2 text-sm font-medium rounded-sm transition-colors whitespace-nowrap ${
+                  isActive("/services")
+                    ? "text-navy bg-cream"
+                    : "text-slate-600 hover:text-navy hover:bg-cream"
+                }`}
+              >
+                Services
+              </Link>
 
               {/* Divider */}
               <span className="w-px h-5 bg-slate-200 mx-1" aria-hidden="true" />
@@ -201,49 +147,8 @@ export default function Header() {
         >
           <nav className="max-w-screen-xl mx-auto px-5 pb-10 pt-4">
 
-            {/* Services (all) */}
-            <div className="mb-2">
-              <button
-                onClick={() => setMobileServicesOpen((v) => !v)}
-                className="flex items-center justify-between w-full py-3 border-b border-slate-100 text-xs font-semibold uppercase tracking-widest text-slate-400 cursor-pointer"
-              >
-                Services
-                <ChevronDown
-                  size={14}
-                  className={`transition-transform ${mobileServicesOpen ? "rotate-180" : ""}`}
-                />
-              </button>
-              {mobileServicesOpen && (
-                <div className="pt-1">
-                  {PRIMARY_LINKS.map((link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      className="flex items-center justify-between py-3.5 px-1 border-b border-slate-50 text-base font-semibold text-navy hover:text-navy-light transition-colors"
-                    >
-                      {link.name}
-                    </Link>
-                  ))}
-                  <div className="py-2 px-1 mt-1">
-                    <span className="text-[10px] font-semibold uppercase tracking-widest text-slate-400">
-                      Additional Services
-                    </span>
-                  </div>
-                  {SECONDARY_SERVICES.map((service) => (
-                    <Link
-                      key={service.id}
-                      href={service.href}
-                      className="flex items-center justify-between py-3 px-1 border-b border-slate-50 text-sm font-medium text-slate-600 hover:text-navy transition-colors"
-                    >
-                      {service.name}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Other nav links */}
             {[
+              { name: "Services", href: "/services" },
               { name: "Our Work", href: "/gallery" },
               { name: "About", href: "/about" },
             ].map((link) => (

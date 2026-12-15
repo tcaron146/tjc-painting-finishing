@@ -112,7 +112,7 @@ export default function ServiceAreasPage() {
             {SERVICES.map((s) => (
               <Link
                 key={s.id}
-                href={s.href}
+                href="/services"
                 className="bg-white border border-slate-100 rounded-sm p-4 text-center hover:border-powder hover:shadow-sm transition-all group"
               >
                 <p className="font-sans text-xs font-semibold text-navy group-hover:text-navy-light transition-colors leading-snug">
